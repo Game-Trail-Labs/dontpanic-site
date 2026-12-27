@@ -308,3 +308,98 @@ li::marker { color: var(--link); }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Optional privacy preference panel: non-modal, equal actions, no backdrop. */
+.footer-column .footer-privacy-preferences {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    font: inherit;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+}
+.footer-column .footer-privacy-preferences:hover {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: .3em;
+}
+.footer-privacy-preferences[hidden], .privacy-panel[hidden], .privacy-panel-close[hidden] {
+    display: none !important;
+}
+.privacy-panel {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 200;
+    width: min(29rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    font: 400 var(--small)/1.55 var(--font);
+    box-shadow: var(--elevated);
+}
+.privacy-panel h2 {
+    color: var(--midnight-navy);
+    font-size: 1.125rem;
+    margin: 0 0 .55rem;
+    line-height: 1.35;
+}
+.privacy-panel p { margin: 0 0 .65rem; }
+.privacy-panel .privacy-panel-note { color: var(--muted); font-size: .875rem; }
+.privacy-panel .privacy-panel-status { font-size: .875rem; color: var(--deep-navy); font-weight: 600; }
+.privacy-panel .privacy-panel-status:empty { display: none; }
+.privacy-panel a { text-decoration: underline; color: var(--link); }
+.privacy-panel-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .625rem; }
+.privacy-panel-actions button {
+    font: 600 .875rem/1.35 var(--font);
+    color: var(--deep-navy);
+    background: var(--mist-blue);
+    border: 1px solid var(--ocean-blue);
+    min-height: 44px;
+    border-radius: .625rem;
+    padding: .625rem .5rem;
+    cursor: pointer;
+}
+.privacy-panel-actions button:hover { background: #dceefb; }
+.privacy-panel-close {
+    display: block;
+    margin: .5rem auto 0;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--link);
+    text-decoration: underline;
+    font: inherit;
+    cursor: pointer;
+}
+.privacy-panel button:focus-visible, .footer-privacy-preferences:focus-visible, .privacy-panel h2:focus-visible {
+    outline: 3px solid var(--ocean-blue);
+    outline-offset: 3px;
+}
+@media (max-width: 360px) {
+    .privacy-panel-actions { grid-template-columns: 1fr; }
+}
+
+.plan-price-period { color: var(--muted); font-size: .875em; font-weight: 500; }
+.annual-plan {
+    display: grid;
+    gap: .25rem;
+    margin: 0 0 .65rem;
+    padding: .8rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    background: var(--mist-blue);
+    color: var(--deep-navy);
+}
+.annual-plan strong { font-size: 1.05rem; }
+.annual-plan span, .plan-price-note { font-size: .875rem; line-height: 1.5; }
+.plan-price-note { color: var(--muted); margin: 0 0 1rem; }

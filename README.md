@@ -62,7 +62,7 @@ DNS changes can take up to 48 hours to propagate.
 - `feature-pages.css` - Feature landing page styles
 - `feature-pages.js` - Shared navigation, article reading controls, and homepage screenshot selector
 - Feature directories such as `panic-attack-app/` - Static, indexable feature landing pages
-- `analytics.js` - Google Analytics initialization and App Store click measurement
+- `analytics.js` - Website privacy preferences and disabled minimal event contract
 - `assets/` - App Store listing crops and optimized captures from the app simulator
 - `CNAME` - Custom domain configuration
 
@@ -99,22 +99,31 @@ until verified in App Store Connect. The app fetches localized prices through
 StoreKit; don't restore hard-coded amounts or savings claims without confirming
 the current live configuration.
 
-Website download links send one `app_store_download_click` event with a fixed
-`cta_location` and `cta_id`. For privacy, article paths are grouped as `/blog/`
-and query strings, fragments, and article titles are not sent in this custom event.
-Feature landing pages are similarly grouped under the virtual `/features/` path;
-their in-page download buttons use the shared `feature` CTA identifier.
-Referrers are limited to the origins of the search engines listed in
-`analytics.js`; other referral sources are intentionally omitted.
-Register these parameters as GA4 custom dimensions if needed. Review consent,
-data retention, and enhanced measurement in GA4; its automatic outbound `click`
-event is separate and must not be added to the custom event when counting
-downloads. Verify the event in DebugView without using personal information.
+### Website analytics release hold
+
+This website review branch disables Google Analytics entirely. The privacy
+preferences component stores only an analytics Accept/Decline choice on-device.
+No Google tag or transport is included; existing first-party GA cookies are
+expired where accessible. A hard-coded release gate is false and the transport
+is absent, so neither acceptance nor a URL parameter can turn measurement on.
+The candidate download-event contract is the single fixed
+`app_store_download_click` name, with no fields or identifiers. It has no
+production sender. Existing App Store campaign links are unchanged, and
+Search Console and Apple's campaign reporting can continue independently.
+
+Before any activation, review Google policies for health-sensitive services,
+the site's consent obligations, enhanced measurement and automatic events,
+Google Signals, ad-personalization/data sharing, retention, and any unavoidable
+provider metadata. Do not enable Google Analytics just because the visitor
+chooses Accept. Any new transport needs a separate code review, isolated
+network tests, an accurate privacy notice, and a new consent schema/version
+so the old acceptance cannot authorize different collection.
+Test the isolated controller with `node --test tests/website-privacy.test.js`.
 
 ## To Do Before Launch
 
 - [ ] Match the App Store's shipped build number to a clean Release source/Archive; the public version is 1.2, while committed `HEAD` and the modified worktree differ.
-- [ ] Confirm live monthly/annual prices and billing intervals in App Store Connect before adding any numeric pricing or savings claims.
+- [ ] Reconfirm US $6.99 monthly and $49.99 annual pricing/billing intervals in App Store Connect before deployment; prices vary by storefront.
 - [ ] Resolve the 11 active versus 16 claimed guided meditation count against the shipped binary.
 - [ ] Verify simulator screenshots against the shipped build and provide a genuine Apple Watch screenshot if one is desired.
 - [ ] Verify the shipped app's CloudKit sync and delete-data behavior; the currently reviewed deletion action does not guarantee removal of existing CloudKit records.

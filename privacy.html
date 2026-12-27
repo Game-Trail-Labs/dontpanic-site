@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script defer src="analytics.js"></script>
+    <script defer src="/analytics.js?v=privacy-review-1"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy - Don't Panic App</title>
@@ -23,7 +23,7 @@
     <link rel="icon" type="image/png" href="assets/favicon-64.png" sizes="64x64">
     <link rel="apple-touch-icon" href="app-icon.png">
     <link rel="preload" href="/assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/style.css?v=10">
+    <link rel="stylesheet" href="/style.css?v=11">
     <script defer src="/feature-pages.js?v=3"></script>
 </head>
 <body>
@@ -76,7 +76,7 @@
                 <h2>Our Core Privacy Principles</h2>
                 <ul>
                     <li><strong>App content is stored on your device.</strong> Selected records may also sync to your private CloudKit database when iCloud is available.</li>
-                    <li><strong>No ads in the App.</strong> Website analytics are separate and described below.</li>
+                    <li><strong>No ads in the App.</strong> Optional website analytics are separate and currently disabled; see below.</li>
                     <li><strong>No Don't Panic account is required.</strong> Apple handles StoreKit purchases and iCloud identity.</li>
                 </ul>
 
@@ -101,8 +101,7 @@
                 <p>
                     The App stores basic tool-use counts locally on your device and does not currently send them
                     to a third-party app analytics service. Apple may provide aggregate App Store metrics or
-                    crash diagnostics under your Apple device-sharing settings. This is separate from Google
-                    Analytics on this website.
+                    crash diagnostics under your Apple device-sharing settings. This is separate from optional website analytics, which are currently disabled.
                 </p>
 
                 <h3>1.3 Information Not Collected by the App</h3>
@@ -162,7 +161,7 @@
                 <ul>
                     <li><strong>At your direction:</strong> When you export your progress summary or share information using an iOS share action</li>
                     <li><strong>Crash reports:</strong> Anonymous crash reports may be shared with Apple&rsquo;s crash reporting service if you opted in via iOS Settings</li>
-                    <li><strong>Website analytics:</strong> Google Analytics processes website usage data as described below; this does not include app journal entries or other in-app content</li>
+                    <li><strong>Website analytics:</strong> Optional website analytics are currently disabled as described below. App journal entries and other in-app content are not part of website analytics.</li>
                     <li><strong>Legal requirements:</strong> If required by applicable law, subpoena, court order, or government request</li>
                 </ul>
 
@@ -224,7 +223,7 @@
                     <li><strong>Correct</strong> inaccurate personal information</li>
                     <li><strong>Limit use of sensitive personal information</strong>, where applicable</li>
                 </ul>
-                <p>We use Google Analytics for website measurement as described below. Depending on your location and applicable law, this disclosure may be treated differently from app-content handling.</p>
+                <p>Optional website analytics are currently disabled. See Website Privacy Preferences below for details.</p>
 
                 <h3>European Economic Area, UK, and Switzerland (GDPR/UK GDPR)</h3>
                 <p>If you are in the EEA, UK, or Switzerland, you have the right to:</p>
@@ -254,25 +253,34 @@
                 <p>
                     CloudKit data is hosted by Apple according to Apple&rsquo;s
                     <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.
-                    Website analytics data is processed by Google and may be transferred internationally under
-                    Google&rsquo;s terms and privacy practices.
+                    Optional website analytics are currently disabled, so this website does not load Google Analytics or send analytics data to Google.
                 </p>
 
-                <h2>11. Website Analytics and Contact</h2>
+                <h2 id="website-analytics">11. Website Privacy Preferences</h2>
                 <p>
-                    This website uses Google Analytics to measure website usage. The Google Analytics tag may
-                    collect information such as pages visited and browser or device information, and may use
-                    cookies or similar technologies. Google processes this information under its
-                    <a href="https://policies.google.com/privacy">Privacy Policy</a>.
-                    The App privacy statements above do not describe website analytics.
+                    Optional website analytics are off by default and remain disabled on this version of the site,
+                    even if you select Accept. We do not load the Google Analytics tag, send website analytics data
+                    to Google, or set new analytics cookies. The App privacy statements above describe separate
+                    practices in the iOS app.
                 </p>
                 <p>
-                    Website analytics includes an event when a visitor follows an App Store link. The event
-                    uses a general page category and a fixed link location; it does not include form input,
-                    URL query strings, or fragments. Article pages are grouped under the blog category.
-                    Feature pages are grouped under a general features category.
-                    The site's analytics configuration limits referrer information to the origins of
-                    selected search engines.
+                    Your Accept or Decline preference is stored locally in your browser, not sent to an analytics
+                    service. You can change it any time using Privacy Preferences in the footer.
+                    The site also tries to remove previously set, accessible first-party Google Analytics cookies;
+                    deleting or declining a browser preference does not delete previously collected data held by a
+                    service. You may also clear cookies in your browser settings.
+                </p>
+                <p>
+                    Before any future optional analytics is activated, we will review the provider's policies and
+                    privacy controls, update this disclosure, and request a new affirmative choice. We will not use
+                    analytics for advertising or personalization, send app content, health information, form
+                    inputs, raw page URLs, query strings, fragments, or referrers.
+                </p>
+                <p>
+                    Download links work regardless of your preference. If you follow an App Store link, Apple
+                    processes your visit and purchases under its own
+                    <a href="https://www.apple.com/legal/privacy/">Privacy Policy</a>.
+                    This website retains channel-level App Store campaign links.
                 </p>
                 <p>
                     If you email us, we receive your email address and the information you include in your message
@@ -342,6 +350,7 @@
                     <div class="footer-column">
                         <h2>Legal</h2>
                         <a href="/privacy.html">Privacy Policy</a>
+                        <button type="button" class="footer-privacy-preferences" data-privacy-preferences aria-controls="website-privacy-preferences" aria-expanded="false" hidden>Privacy Preferences</button>
                         <a href="/terms.html">Terms of Service</a>
                     </div>
                 </div>
