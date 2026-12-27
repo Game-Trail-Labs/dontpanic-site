@@ -2,141 +2,85 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
 const {
-    createController, expireAnalyticsCookies, isLegacyAnalyticsCookie,
-    CHOICE_KEY, APP_STORE_URL, DOWNLOAD_EVENT
+    cleanupLegacyState, expireAnalyticsCookies, isLegacyAnalyticsCookie, OBSOLETE_CHOICE_KEY
 } = require('../analytics.js');
 
-function fixture({ initial = null, releaseApproved = false, transport = true } = {}) {
-    let value = initial;
-    let cleared = 0;
-    const events = [];
-    const storage = {
-        getItem: (key) => key === CHOICE_KEY ? value : null,
-        setItem: (key, next) => { assert.equal(key, CHOICE_KEY); value = next; },
-        removeItem: (key) => { assert.equal(key, CHOICE_KEY); value = null; }
+const source = fs.readFileSync(require.resolve('../analytics.js'), 'utf8');
+const location = {
+    pathname: '/blog/example/',
+    hostname: 'www.dont-panic-app.com',
+    protocol: 'https:'
+};
+function fakeDocument(cookie = '') {
+    const expirationWrites = [];
+    const document = {
+        get cookie() { return cookie; },
+        set cookie(value) { expirationWrites.push(value); }
     };
-    const create = () => createController({
-        storage,
-        clearCookies: () => { cleared++; },
-        releaseApproved,
-        transport: transport ? (...args) => events.push(args) : null
-    });
-    return { storage, create, events, cleared: () => cleared };
+    return { document, expirationWrites };
 }
 
-test('default missing choice does not transmit even with an isolated test transport', () => {
-    const f = fixture({ releaseApproved: true });
-    const c = f.create();
-    assert.deepEqual(c.snapshot(), { choice: null, persisted: false, enabled: false });
-    assert.equal(c.recordDownload(APP_STORE_URL), false);
-    assert.equal(f.events.length, 0);
-    assert.equal(f.cleared(), 1);
+test('cleanup targets only legacy first-party analytics/ad cookie names and expires them', () => {
+    const {document, expirationWrites} = fakeDocument('_ga=abc; _ga_KNSSRLJZL7=abc; _gid=abc; _gcl_au=abc; app_prefs=keep; session=keep; _game=keep');
+    expireAnalyticsCookies(document, location);
+    assert.ok(expirationWrites.length > 0);
+    assert.ok(expirationWrites.some(v => v.startsWith('_ga=;') && v.includes('Path=/; Domain=dont-panic-app.com')));
+    assert.ok(expirationWrites.some(v => v.startsWith('_gcl_au=;')));
+    assert.ok(expirationWrites.every(v => v.includes('Max-Age=0') && v.includes('Expires=Thu, 01 Jan 1970')));
+    assert.ok(expirationWrites.every(v => isLegacyAnalyticsCookie(v.split('=')[0])));
+    assert.equal(expirationWrites.some(v => /^(app_prefs|session|_game)=/.test(v)), false);
 });
 
-test('hard release hold overrides accepted choice and is persistent across pages', () => {
-    const f = fixture();
-    const c = f.create();
-    assert.deepEqual(c.choose('accepted'), { choice: 'accepted', persisted: true, enabled: false });
-    assert.equal(c.recordDownload(APP_STORE_URL), false);
-    assert.equal(f.create().snapshot().enabled, false);
-    assert.equal(f.events.length, 0);
+test('only obsolete analytics preference is removed; unrelated device state is preserved', () => {
+    const state = new Map([[OBSOLETE_CHOICE_KEY, 'accepted'], ['app_prefs', 'keep']]);
+    const {document} = fakeDocument();
+    cleanupLegacyState(document, location, { removeItem: key => state.delete(key) });
+    assert.equal(state.has(OBSOLETE_CHOICE_KEY), false);
+    assert.equal(state.get('app_prefs'), 'keep');
 });
 
-test('even an approved gate and accepted choice cannot transmit without a transport', () => {
-    const f = fixture({ initial: 'accepted', releaseApproved: true, transport: false });
-    assert.equal(f.create().recordDownload(APP_STORE_URL), false);
-    assert.equal(f.events.length, 0);
-});
-
-test('only isolated opt-in test adapter receives one fixed event name, no visitor data', () => {
-    const f = fixture({ releaseApproved: true });
-    const c = f.create();
-    c.choose('accepted');
-    assert.equal(c.recordDownload(APP_STORE_URL), true);
-    assert.deepEqual(f.events, [[DOWNLOAD_EVENT]]);
-    for (const url of [
-        'https://example.com/?health=private',
-        'https://apps.apple.com/app/apple-store/id6759459982?pt=128463980&ct=website&mt=8&private=1',
-        'https://apps.apple.com/app/apple-store/id6759459982?pt=128463980&ct=instagram&mt=8',
-        'https://apps.apple.com/app/apple-store/id123456789?pt=128463980&ct=website&mt=8',
-        null
-    ]) {
-        assert.equal(c.recordDownload(url), false);
-    }
-    assert.equal(f.events.length, 1);
-});
-
-test('withdrawal persists, reloaded controller refuses tracking, clearing cookies', () => {
-    const f = fixture({ initial: 'accepted', releaseApproved: true });
-    const c = f.create();
-    assert.equal(c.snapshot().enabled, true);
-    c.choose('declined');
-    assert.equal(c.snapshot().enabled, false);
-    assert.equal(f.create().snapshot().choice, 'declined');
-    assert.equal(c.recordDownload(APP_STORE_URL), false);
-    assert.equal(f.events.length, 0);
-    assert.ok(f.cleared() >= 1);
-});
-
-test('storage changes invalidate previously accepted consent across tabs', () => {
-    const f = fixture({ initial: 'accepted', releaseApproved: true });
-    const c = f.create();
-    f.storage.setItem(CHOICE_KEY, 'declined');
-    assert.equal(c.recordDownload(APP_STORE_URL), false);
-    assert.equal(c.sync().choice, 'declined');
-    assert.equal(f.events.length, 0);
-});
-
-test('blocked storage fails closed even after attempted acceptance', () => {
-    const storage = {
-        getItem() { throw new Error('blocked'); },
-        setItem() { throw new Error('blocked'); }
-    };
-    const events = [];
-    const c = createController({ storage, clearCookies() {}, releaseApproved: true, transport: (...a) => events.push(a) });
-    assert.equal(c.choose('accepted').persisted, false);
-    assert.equal(c.snapshot().enabled, false);
-    assert.equal(c.recordDownload(APP_STORE_URL), false);
-    assert.equal(events.length, 0);
-});
-
-test('failed withdrawal never restores stale accepted choice in current session', () => {
-    const storage = {
-        getItem() { return 'accepted'; },
-        setItem() { throw new Error('blocked'); },
-        removeItem() { throw new Error('blocked'); }
-    };
-    const events = [];
-    const c = createController({ storage, clearCookies() {}, releaseApproved: true, transport: (...a) => events.push(a) });
-    assert.equal(c.snapshot().enabled, true);
-    c.choose('declined');
-    assert.equal(c.recordDownload(APP_STORE_URL), false);
-    assert.equal(c.sync().choice, 'declined');
-    assert.equal(c.snapshot().enabled, false);
-    assert.equal(events.length, 0);
-});
-
-test('invalid or stale stored values do not constitute affirmative consent', () => {
-    for (const initial of ['true', 'maybe', '', 'granted', '[object Object]']) {
-        const f = fixture({ initial, releaseApproved: true });
-        const c = f.create();
-        assert.equal(c.snapshot().choice, null);
-        assert.equal(c.recordDownload(APP_STORE_URL), false);
+test('both previously accepted and declined choices are obsolete', () => {
+    for (const value of ['accepted', 'declined']) {
+        const state = new Map([[OBSOLETE_CHOICE_KEY, value]]);
+        cleanupLegacyState(fakeDocument().document, location, { removeItem: key => state.delete(key) });
+        assert.equal(state.has(OBSOLETE_CHOICE_KEY), false);
     }
 });
 
-test('cleanup targets only first-party Google analytics/ad-cookie names', () => {
-    const written = [];
-    const doc = {
-        get cookie() { return '_ga=abc; _ga_KNSSRLJZL7=abc; _gid=abc; _gcl_au=abc; app_prefs=keep; session=keep; _game=keep'; },
-        set cookie(value) { written.push(value); }
-    };
-    expireAnalyticsCookies(doc, { pathname: '/blog/example/', hostname: 'www.dont-panic-app.com', protocol: 'https:' });
-    assert.ok(written.length > 0);
-    assert.ok(written.some(v => v.startsWith('_ga=;') && v.includes('Path=/; Domain=dont-panic-app.com')));
-    assert.ok(written.some(v => v.startsWith('_gcl_au=;')));
-    assert.ok(written.every(v => v.includes('Max-Age=0') && v.includes('Expires=Thu, 01 Jan 1970')));
-    assert.ok(written.every(v => isLegacyAnalyticsCookie(v.split('=')[0])));
-    assert.equal(written.some(v => /^(app_prefs|session|_game)=/.test(v)), false);
+test('blocked storage and cookie access never cause fallback tracking', () => {
+    const storage = { removeItem() { throw new Error('blocked'); } };
+    const document = { get cookie() { throw new Error('blocked'); } };
+    assert.doesNotThrow(() => cleanupLegacyState(document, location, storage));
+});
+
+test('unusual visitor paths are not copied into cookie attributes', () => {
+    const {document, expirationWrites} = fakeDocument('_ga=abc');
+    expireAnalyticsCookies(document, {...location, pathname: '/test; strange?private'});
+    assert.ok(expirationWrites.length > 0);
+    assert.ok(expirationWrites.every(v => v.includes('Path=/') && !v.includes('strange')));
+});
+
+test('browser bootstrap removes legacy state, disables old GA ID, and creates no tags, UI, events, or network requests', () => {
+    const state = new Map([[OBSOLETE_CHOICE_KEY, 'accepted'], ['unrelated', 'keep']]);
+    const {document, expirationWrites} = fakeDocument('_ga=abc');
+    // Throw if the former or any new tracking/bootstrap path tries to run.
+    for (const action of ['createElement','addEventListener','querySelector']) {
+        document[action] = () => { throw new Error('Unexpected DOM action: ' + action); };
+    }
+    const window = { localStorage: { removeItem: key => state.delete(key) } };
+    const forbidden = () => { throw new Error('Unexpected network call'); };
+    vm.runInNewContext(source, { document, location, window, fetch: forbidden, XMLHttpRequest: forbidden, navigator: {sendBeacon: forbidden} });
+    assert.equal(window['ga-disable-G-KNSSRLJZL7'], true);
+    assert.equal(state.has(OBSOLETE_CHOICE_KEY), false);
+    assert.equal(state.get('unrelated'), 'keep');
+    assert.ok(expirationWrites.length > 0);
+    assert.equal(window.gtag, undefined);
+    assert.equal(window.dataLayer, undefined);
+});
+
+test('shipping source contains no analytics network endpoint, event sender, or consent UI', () => {
+    assert.doesNotMatch(source, /googletagmanager\.com|google-analytics\.com|sendBeacon\(|XMLHttpRequest\(|fetch\(|app_store_download_click|createController|data-privacy-choice|localStorage\.setItem/);
 });

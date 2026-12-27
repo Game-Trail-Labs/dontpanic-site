@@ -62,7 +62,7 @@ DNS changes can take up to 48 hours to propagate.
 - `feature-pages.css` - Feature landing page styles
 - `feature-pages.js` - Shared navigation, article reading controls, and homepage screenshot selector
 - Feature directories such as `panic-attack-app/` - Static, indexable feature landing pages
-- `analytics.js` - Website privacy preferences and disabled minimal event contract
+- `analytics.js` - Legacy first-party analytics cookie and obsolete preference cleanup only
 - `assets/` - App Store listing crops and optimized captures from the app simulator
 - `CNAME` - Custom domain configuration
 
@@ -102,26 +102,25 @@ app fetches localized prices through StoreKit. No subscription configuration
 was modified. Reverify current pricing and billing intervals before any
 future price or savings-claim changes.
 
-### Website analytics release hold
+### Website analytics disabled
 
-This website review branch disables Google Analytics entirely. The privacy
-preferences component stores only an analytics Accept/Decline choice on-device.
-No Google tag or transport is included; existing first-party GA cookies are
-expired where accessible. A hard-coded release gate is false and the transport
-is absent, so neither acceptance nor a URL parameter can turn measurement on.
-The candidate download-event contract is the single fixed
-`app_store_download_click` name, with no fields or identifiers. It has no
-production sender. Existing App Store campaign links are unchanged, and
-Search Console and Apple's campaign reporting can continue independently.
+Google Analytics and website analytics collection are disabled. The former
+Google tag and click measurement are removed; there is no Google script
+loader, network transport, event contract, tracking cookie, analytics choice,
+or consent banner. The old script filename is retained and cache-busted only
+to expire accessible legacy first-party Google Analytics cookies and remove
+the obsolete local analytics preference, without touching unrelated browser
+state. This cannot delete inaccessible cookies or previously collected data
+at the provider. Old open tabs running the former site need to reload.
 
-Before any activation, review Google policies for health-sensitive services,
-the site's consent obligations, enhanced measurement and automatic events,
-Google Signals, ad-personalization/data sharing, retention, and any unavoidable
-provider metadata. Do not enable Google Analytics just because the visitor
-chooses Accept. Any new transport needs a separate code review, isolated
-network tests, an accurate privacy notice, and a new consent schema/version
-so the old acceptance cannot authorize different collection.
-Test the isolated controller with `node --test tests/website-privacy.test.js`.
+The existing App Store campaign links are unchanged; Search Console and
+Apple's campaign reporting remain independent of website analytics. No
+production GA4 property settings or historical data were changed.
+
+Run the cleanup and no-transmission regression tests with
+`node --test tests/website-privacy.test.js`. Do not reintroduce website
+analytics without separate owner approval, provider-policy and privacy review,
+new code/security review and isolated validation.
 
 ## To Do Before Launch
 
@@ -133,7 +132,7 @@ Test the isolated controller with `node --test tests/website-privacy.test.js`.
 - [ ] Have qualified clinical reviewers assess health-related article and app copy; do not describe the content as medically reviewed without that review.
 - [ ] Have qualified counsel review the Privacy Policy and Terms, especially deletion disclosures, analytics/consent, jurisdictional rights, and subscription language.
 - [ ] Verify the homepage App Store score and refresh the score and count in its JSON-LD.
-- [ ] Review GA4 consent, retention, enhanced measurement, and outbound-click event behavior in the live property.
+- [x] Website analytics disabled; former GA4 tag/event removed. No GA4 property settings or historical data changed.
 - [ ] Recheck public social account URLs and any links that require Search Console or App Store Connect access.
 
 ## Customization
