@@ -94,10 +94,13 @@ count. Resolve this against the exact App Store build before claiming the
 provided inventory count of 16. The source worktree is modified and its
 version/build identity has not been matched to the published binary.
 
-Exact monthly and annual subscription prices are not included in website copy
-until verified in App Store Connect. The app fetches localized prices through
-StoreKit; don't restore hard-coded amounts or savings claims without confirming
-the current live configuration.
+The website shows the owner-confirmed U.S. subscription prices of $6.99 monthly
+and $49.99 billed annually, corroborated by the public U.S. App Store listing
+on December 27, 2026. The annual price is approximately $4.17 per month and about
+40% less than twelve monthly payments. Actual prices vary by storefront; the
+app fetches localized prices through StoreKit. No subscription configuration
+was modified. Reverify current pricing and billing intervals before any
+future price or savings-claim changes.
 
 ### Website analytics release hold
 
@@ -123,7 +126,7 @@ Test the isolated controller with `node --test tests/website-privacy.test.js`.
 ## To Do Before Launch
 
 - [ ] Match the App Store's shipped build number to a clean Release source/Archive; the public version is 1.2, while committed `HEAD` and the modified worktree differ.
-- [ ] Reconfirm US $6.99 monthly and $49.99 annual pricing/billing intervals in App Store Connect before deployment; prices vary by storefront.
+- [x] Website U.S. pricing: owner confirmed $6.99 monthly and $49.99 billed yearly, corroborated by the public U.S. App Store listing December 27, 2026; prices vary by storefront. Reverify before future changes.
 - [ ] Resolve the 11 active versus 16 claimed guided meditation count against the shipped binary.
 - [ ] Verify simulator screenshots against the shipped build and provide a genuine Apple Watch screenshot if one is desired.
 - [ ] Verify the shipped app's CloudKit sync and delete-data behavior; the currently reviewed deletion action does not guarantee removal of existing CloudKit records.
