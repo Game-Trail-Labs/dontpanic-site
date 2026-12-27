@@ -1,197 +1,42 @@
-.feature-page {
-    color: #334155;
-}
-
-.feature-page .navbar {
-    background: rgba(255, 255, 255, .96);
-    border-bottom-color: #e2e8f0;
-}
-
-.feature-page .nav-links .btn-primary,
-.feature-download .btn-primary {
-    background: #245f9f;
-    color: #fff;
-}
-
-.feature-page a:not(.btn):focus-visible,
-.feature-page button:focus-visible,
-.feature-page summary:focus-visible {
-    outline: 3px solid #205b98;
-    outline-offset: 3px;
-}
-
-.feature-hero {
-    padding: 8.5rem 0 4.5rem;
-    background: #e6f3fa;
-}
-
+.feature-hero { padding-block: var(--space-8) var(--section); background: var(--wash); }
+.feature-breadcrumb { font-size: var(--small); margin-bottom: 2rem; }
 .feature-hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(220px, .7fr);
-    gap: 5rem;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     align-items: center;
+    gap: var(--space-12);
 }
-
-.feature-hero-grid.no-image {
-    display: block;
-    max-width: 760px;
+.feature-hero-grid.no-image { grid-template-columns: minmax(0, 1.4fr) 1fr; }
+.feature-hero-grid.no-image::after {
+    content: "";
+    background: var(--deep-navy) url("/assets/tide.svg") center / cover;
+    border-radius: var(--panel);
+    aspect-ratio: 1.2;
 }
-
-.feature-breadcrumb {
-    margin-bottom: 1.8rem;
-    font-size: .9rem;
-}
-
-.feature-hero a:not(.btn),
-.feature-body a:not(.btn) {
-    color: #205b98;
-    text-decoration: underline;
-    text-underline-offset: .15em;
-}
-
-.feature-hero .eyebrow {
-    color: #205b98;
-    font-size: .75rem;
-    font-weight: 750;
-    letter-spacing: .12em;
-    margin-bottom: 1rem;
-}
-
-.feature-hero h1 {
-    max-width: 720px;
-    color: #162e55;
-    font-size: clamp(2.4rem, 4.5vw, 4rem);
-    line-height: 1.08;
-    letter-spacing: -.04em;
-    margin-bottom: 1.2rem;
-}
-
-.feature-hero .lead {
-    font-size: 1.18rem;
-    line-height: 1.7;
-    max-width: 610px;
-}
-
-.feature-availability {
-    margin: 1.2rem 0 1.5rem;
-    font-weight: 650;
-    color: #254c69;
-}
-
-.feature-download .btn {
-    min-height: 48px;
-}
-
-.feature-visual {
-    text-align: center;
-}
-
-.feature-visual img {
-    display: block;
-    width: min(250px, 100%);
-    height: auto;
-    margin: 0 auto;
-    border-radius: 1.8rem;
-    box-shadow: 0 18px 40px rgba(32, 69, 100, .16);
-}
-
-.feature-visual figcaption {
-    margin-top: 1rem;
-    color: #475569;
-    font-size: .85rem;
-}
-
+.feature-hero .eyebrow { font-size: var(--small); color: var(--link); font-weight: 700; letter-spacing: .06em; }
+.feature-hero h1 { margin: 1rem 0 1.5rem; font-size: var(--heading); }
+.feature-availability { margin: 1rem 0 1.5rem; color: var(--deep-navy); font-weight: var(--semibold); }
+.feature-visual, .feature-screenshot-grid figure { display: grid; justify-items: center; gap: 2rem; align-content: start; }
+.feature-visual .device, .feature-visual > img { width: min(100%, 15rem); }
+.feature-visual > img { border-radius: 16% / 8%; box-shadow: var(--elevated); }
+.feature-page figcaption { text-align: center; color: var(--muted); font-size: var(--small); max-width: 25rem; text-wrap: balance; }
 .feature-screenshot-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-    gap: 1.25rem;
-    margin-top: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-8);
+    padding: 2rem 1rem;
+    background: var(--warm-white);
+    border-radius: var(--panel);
+    margin-top: var(--space-6);
 }
-
-.feature-screenshot-grid figure {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 1rem;
-    border: 1px solid #e2eaf1;
-    border-radius: 1.25rem;
-    background: #f7fbfd;
-    text-align: center;
-}
-
-.feature-screenshot-grid img {
-    display: block;
-    width: min(230px, 100%);
-    height: auto;
-    border-radius: 1.35rem;
-    box-shadow: 0 12px 28px rgba(32, 69, 100, .13);
-}
-
-.feature-screenshot-grid figcaption {
-    margin-top: .9rem;
-    color: #475569;
-    font-size: .9rem;
-    line-height: 1.5;
-}
-
-.feature-body {
-    max-width: 820px;
-    margin: 0 auto;
-    padding: 4.5rem 1.5rem 5rem;
-}
-
-.feature-body section + section {
-    margin-top: 3.5rem;
-}
-
-.feature-body h2 {
-    color: #162e55;
-    font-size: clamp(1.7rem, 3vw, 2.2rem);
-    letter-spacing: -.025em;
-    margin-bottom: 1.2rem;
-}
-
-.feature-body h3 {
-    font-size: 1.1rem;
-    margin: 1.4rem 0 .5rem;
-}
-
-.feature-body p,
-.feature-body li {
-    font-size: 1.05rem;
-    line-height: 1.8;
-}
-
+.feature-screenshot-grid .device { width: min(90%, 14rem); }
 .feature-body p + p { margin-top: 1rem; }
-.feature-body ul, .feature-body ol { padding-left: 1.4rem; margin-top: 1rem; }
-.feature-body li + li { margin-top: .55rem; }
-
-.feature-safety {
-    background: #f1f8fc;
-    border-left: 4px solid #245f9f;
-    padding: 1.1rem 1.25rem;
-    margin: 2rem 0;
-}
-
-.feature-faq details {
-    padding: 1rem 0;
-    border-bottom: 1px solid #dce5ed;
-}
-
-.feature-faq summary {
-    cursor: pointer;
-    font-weight: 700;
-    color: #162e55;
-}
-
-.feature-faq details p { margin: .75rem 0 0; }
-.feature-related ul, .feature-sources ul { list-style: none; padding: 0; }
-.feature-sources li { font-size: .95rem; overflow-wrap: anywhere; }
-.feature-body .feature-download { margin-top: 3.5rem; }
-
-@media (max-width: 768px) {
-    .feature-hero { padding: 7rem 0 3.5rem; }
-    .feature-hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-    .feature-visual img { width: min(210px, 100%); }
-    .feature-body { padding-top: 3.5rem; }
+.feature-body .feature-download { margin-top: 2.5rem; }
+.feature-body :is(.feature-related, .feature-sources) ul { list-style: none; padding: 0; }
+.feature-related a { display: inline-block; padding: .5rem 0; }
+@media (max-width: 46rem) {
+    .feature-hero-grid, .feature-hero-grid.no-image { grid-template-columns: 1fr; gap: 2rem; }
+    .feature-hero-grid.no-image::after { aspect-ratio: 2; }
+    .feature-visual .device, .feature-visual > img { width: min(75%, 13rem); }
+    .feature-hero { padding-top: 1.5rem; }
 }

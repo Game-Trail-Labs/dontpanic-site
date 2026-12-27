@@ -5,13 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Don't Panic | Panic Attack Help & Anxiety Relief App for iPhone</title>
-    <meta name="description" content="Panic & anxiety relief in your pocket. Guided breathing, grounding exercises, and CBT tools to help when panic hits. Free for iPhone & Apple Watch.">
+    <meta name="description" content="Panic &amp; anxiety relief in your pocket. Free guided Panic Button on iPhone, breathing, grounding and CBT tools. Apple Watch support with Premium.">
     <meta name="keywords" content="panic attack help, anxiety relief app, breathing exercises, grounding techniques, CBT tools, panic disorder, iPhone app, Apple Watch">
     <link rel="canonical" href="https://dont-panic-app.com/">
     
     <!-- Open Graph -->
     <meta property="og:title" content="Don't Panic | Panic & Anxiety Relief in Your Pocket">
-    <meta property="og:description" content="Guided breathing, grounding exercises, and CBT tools to help when panic hits. Free for iPhone & Apple Watch.">
+    <meta property="og:description" content="Free guided Panic Button on iPhone, breathing, grounding and CBT tools. Apple Watch support with Premium.">
     <meta property="og:image" content="https://dont-panic-app.com/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -19,15 +19,17 @@
     <meta property="og:url" content="https://dont-panic-app.com/">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Don't Panic | Panic & Anxiety Relief in Your Pocket">
-    <meta name="twitter:description" content="Guided breathing, grounding exercises, and CBT tools to help when panic hits. Free for iPhone & Apple Watch.">
+    <meta name="twitter:description" content="Free guided Panic Button on iPhone, breathing, grounding and CBT tools. Apple Watch support with Premium.">
     <meta name="twitter:image" content="https://dont-panic-app.com/og-image.png">
     
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/favicon-64.png" sizes="64x64">
     <link rel="apple-touch-icon" href="app-icon.png">
     
-    <link rel="stylesheet" href="style.css?v=9">
-    <link rel="stylesheet" href="homepage.css?v=4">
+    <link rel="preload" href="/assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css?v=10">
+    <script defer src="/feature-pages.js?v=3"></script>
+    <link rel="stylesheet" href="homepage.css?v=5">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -63,88 +65,93 @@
       ]
     }
     </script>
-    <noscript><style>
-        @media (max-width: 768px) {
-            .navbar { position: static; }
-            .nav-container { height: auto; flex-wrap: wrap; padding-top: .75rem; padding-bottom: .75rem; }
-            .nav-links { display: flex; position: static; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 0; border: 0; box-shadow: none; }
-            .nav-links a { padding: .5rem; }
-            .mobile-menu-btn { display: none; }
-        }
-    </style></noscript>
 </head>
 <body class="homepage">
     <!-- Navigation -->
-    <nav class="navbar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="navbar" aria-label="Main navigation">
         <div class="container nav-container">
             <a href="/" class="logo">
-                <img src="assets/app-logo.png" alt="" class="logo-img" width="120" height="120">
+                <img src="/assets/app-logo.png" alt="" class="logo-img" width="120" height="120">
                 <span class="logo-text">Don't Panic</span>
             </a>
-            <div class="nav-links">
-                <a href="#features">Features</a>
-                <a href="#pricing">Pricing</a>
-                <a href="blog/">Blog</a>
-                <a href="support.html">Support</a>
-                <a href="https://apps.apple.com/app/apple-store/id6759459982?pt=128463980&amp;ct=website&amp;mt=8" class="btn btn-primary btn-sm">
-                    <svg class="apple-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-                    Get the App
-                </a>
-            </div>
-            <button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
+            <button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navigation">
+                <span></span><span></span>
             </button>
+            <div class="nav-links" id="navigation">
+                <a href="/#features">Features</a>
+                <a href="/#pricing">Pricing</a>
+                <a href="/blog/">Blog</a>
+                <a href="/support.html">Support</a>
+            </div>
+            <a href="https://apps.apple.com/app/apple-store/id6759459982?pt=128463980&amp;ct=website&amp;mt=8" class="btn btn-primary btn-sm">
+                <svg aria-hidden="true" class="apple-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                Get the App
+            </a>
         </div>
     </nav>
 
-    <main>
+    <main id="main">
     <section class="hero">
         <div class="container hero-container">
             <div class="hero-content">
-                <p class="eyebrow">SUPPORT, RIGHT WHEN YOU NEED IT</p>
-                <h1>Panic &amp; Anxiety Relief.<br>In Your Pocket.</h1>
-                <p class="hero-subtitle">A little more support for the hard moments, and practical tools for the days in between.</p>
+                <h1>Panic &amp; <span>Anxiety Relief.</span> <strong>In Your Pocket.</strong></h1>
+                <p class="hero-subtitle">Support for the hard moments, and practical tools for the days in between.</p>
+                <p class="hero-assurance">Guided Panic Button, always free. <span>No account required.</span></p>
                 <div class="hero-buttons">
-                    <a class="store-badge" href="https://apps.apple.com/app/apple-store/id6759459982?pt=128463980&amp;ct=website&amp;mt=8">
-                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-                        <span><small>Download on the</small>App Store</span>
-                    </a>
-                    <a class="text-link" href="#how-it-works">See how it works <span aria-hidden="true">&rarr;</span></a>
+                    <a class="store-badge" href="https://apps.apple.com/app/apple-store/id6759459982?pt=128463980&amp;ct=website&amp;mt=8"><img src="/assets/app-store.svg" width="176" height="59" alt="Download on the App Store"></a>
+                    <a class="text-link" href="#how-it-works">See how it works</a>
                 </div>
-                <p class="hero-assurance"><strong>Guided Panic Button, always free.</strong><br>No account required. 14 days of Premium access. No payment information required. No automatic charges.</p>
+                <p class="trial-intro"><strong>14 days of Premium access.</strong> No payment information required. No automatic charges.</p>
             </div>
             <div class="hero-visual">
-                <img class="hero-phone hero-phone-back" src="assets/cbt-recovery.jpg" alt="30-Day CBT Foundation Course in the Don't Panic app" width="1206" height="2622">
-                <img class="hero-phone hero-phone-front" src="assets/app-panic-path.jpg" alt="Quick Path and Full Path choices in the guided Panic Button" width="1206" height="2622" fetchpriority="high">
+                <span class="halo" aria-hidden="true"></span>
+                <picture class="device hero-phone-back">
+                    <source type="image/webp" srcset="assets/cbt-recovery-448.webp 448w, assets/cbt-recovery.webp 640w" sizes="auto, 230px">
+                    <img src="assets/cbt-recovery.jpg" alt="30-Day CBT Foundation Course in the Don't Panic app" width="1206" height="2622" loading="lazy">
+                </picture>
+                <picture class="device hero-phone-front">
+                    <source type="image/webp" srcset="assets/app-panic-path-448.webp 448w, assets/app-panic-path.webp 640w" sizes="(max-width: 36rem) min(55vw, 240px), (max-width: 51rem) 192px, min(19vw, 256px)">
+                    <img src="assets/app-panic-path.jpg" alt="Quick Path and Full Path choices in the guided Panic Button" width="1206" height="2622" fetchpriority="high">
+                </picture>
             </div>
         </div>
     </section>
 
     <section class="social-proof" aria-label="App Store rating">
         <div class="container proof-inner">
-            <span class="proof-stars" aria-hidden="true">&#9733;</span>
-            <p><strong>5.0 out of 5</strong> on the US App Store <span>&middot; 12 ratings as of December 26, 2026</span></p>
-            <a href="https://apps.apple.com/app/apple-store/id6759459982?pt=128463980&amp;ct=website&amp;mt=8">View on the App Store &rarr;</a>
+            <span class="proof-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <strong>5.0 out of 5</strong>
+            <a class="text-link" href="https://apps.apple.com/app/apple-store/id6759459982?pt=128463980&amp;ct=website&amp;mt=8">View on the US App Store</a>
         </div>
     </section>
 
     <section id="how-it-works" class="showcase section-space">
         <div class="container split-layout">
-            <div class="showcase-image">
-                <img src="assets/app-panic-path.jpg" alt="Quick Path and Full Path choices in the guided Panic Button" width="1206" height="2622" loading="lazy">
-            </div>
             <div class="section-copy">
-                <p class="eyebrow">FREE, WHENEVER YOU NEED IT</p>
+                <p class="kicker">Panic Button <span>Always free</span></p>
                 <h2>When panic hits, start here.</h2>
                 <p>The guided Panic Button helps you take the next step, one moment at a time. Follow prompts to breathe, ground yourself, or shift your focus.</p>
-                <ul class="simple-list">
-                    <li>Step-by-step support through panic</li>
-                    <li>Breathing and grounding techniques</li>
-                    <li>Always free, with no account required</li>
-                </ul>
-                <a class="text-link" href="#pricing">See what's included for free &rarr;</a>
+                <p>Choose the five-minute Quick Path or take the 10&ndash;15 minute Full Path. Both are <a href="#pricing">free on iPhone</a>, with no account required.</p>
+                <div class="showcase-actions">
+                    <a class="btn feature-download" href="https://apps.apple.com/app/apple-store/id6759459982?pt=128463980&amp;ct=website&amp;mt=8">Download Free</a>
+                    <a class="text-link" href="/panic-attack-app/">Explore the Panic Button</a>
+                </div>
+            </div>
+            <div class="showcase-image">
+                <span class="halo" aria-hidden="true"></span>
+                <picture class="device" id="panic-preview">
+                    <source type="image/webp" srcset="assets/grounding-menu-448.webp 448w, assets/grounding-menu.webp 640w" sizes="auto, 256px">
+                    <img src="assets/grounding-menu.jpg" alt="Grounding choices in the Panic Button: 5-4-3-2-1, Cold Therapy and Breathing First" width="1206" height="2622" loading="lazy">
+                </picture>
+                <picture class="device" id="path-preview" hidden>
+                    <source type="image/webp" srcset="assets/app-panic-path-448.webp 448w, assets/app-panic-path.webp 640w" sizes="auto, 256px">
+                    <img src="assets/app-panic-path.jpg" alt="Quick Path and Full Path choices in the guided Panic Button" width="1206" height="2622" loading="lazy">
+                </picture>
+                <div class="preview-controls" role="group" aria-label="Panic Button screenshots" hidden>
+                    <button type="button" aria-pressed="false" aria-controls="path-preview">Guided paths</button>
+                    <button type="button" aria-pressed="true" aria-controls="panic-preview">Grounding</button>
+                </div>
             </div>
         </div>
     </section>
@@ -152,15 +159,22 @@
     <section id="recovery" class="recovery section-space">
         <div class="container recovery-inner">
             <div class="section-copy">
-                <p class="eyebrow">GUIDED RECOVERY <span class="premium-label">PREMIUM</span></p>
+                <p class="kicker">Guided Recovery <span>Premium</span></p>
                 <h2>A path forward, one day at a time.</h2>
-                <p>Choose the 7-Day Panic Recovery Starter (22 activities), 14-Day Sleep Anxiety Program (42 activities), or 30-Day CBT Foundation Course (91 activities). That's 155 activities across three self-paced programs, with a Day 1 preview.</p>
-                <p class="section-note">Included with Premium. The Panic Button remains free.</p>
-                <a class="text-link" href="#pricing">Explore Free and Premium &rarr;</a>
+                <p>Preview Day 1, then complete each day at your own pace. There are 155 activities across three programs.</p>
+                <ul class="programs">
+                    <li><strong>7-Day Panic Recovery Starter</strong> <span>22 activities</span></li>
+                    <li><strong>14-Day Sleep Anxiety Program</strong> <span>42 activities</span></li>
+                    <li><strong>30-Day CBT Foundation Course</strong> <span>91 activities</span></li>
+                </ul>
+                <p class="section-note">Included with <a href="#pricing">Premium</a>. The Panic Button remains free.</p>
+                <a class="text-link" href="/guided-recovery/">Explore Guided Recovery</a>
             </div>
             <div class="recovery-visual">
-                <img src="assets/guided-recovery-menu.jpg" alt="Guided Recovery menu showing the panic, sleep, and CBT programs" width="1206" height="2622" loading="lazy">
-                <p>Guided Recovery program choices in the app.</p>
+                <picture class="device">
+                    <source type="image/webp" srcset="assets/guided-recovery-menu-448.webp 448w, assets/guided-recovery-menu.webp 640w" sizes="auto, 264px">
+                    <img src="assets/guided-recovery-menu.jpg" alt="Guided Recovery menu showing the panic, sleep, and CBT programs" width="1206" height="2622" loading="lazy">
+                </picture>
             </div>
         </div>
     </section>
@@ -168,60 +182,85 @@
     <section id="features" class="features section-space">
         <div class="container">
             <div class="features-heading">
-                <p class="eyebrow">TOOLS FOR REAL LIFE</p>
                 <h2>Support for wherever you are.</h2>
-                <p>Practical tools for the moment you're in and the habits you're building.</p>
+                <p>From the free <a href="/panic-attack-app/">Panic Button</a> to everyday anxiety management, find practical tools for the moment you're in and the habits you're building.</p>
             </div>
             <div class="use-cases">
-                <article>
-                    <span class="use-case-number">01</span>
-                    <h3>Support in the moment</h3>
-                    <p>Find your footing with the free Panic Button, core breathing exercises, and grounding techniques.</p>
-                    <p class="feature-links"><a href="panic-attack-app/">Panic Button</a> <a href="breathing-exercises/">Breathing</a> <a href="grounding-exercises/">Grounding</a></p>
-                </article>
-                <article>
-                    <span class="use-case-number">02</span>
-                    <h3>Building healthier habits</h3>
-                    <p>Explore CBT lessons and track your progress. Premium adds Guided Recovery, meditations, and the full lesson library.</p>
-                    <p class="feature-links"><a href="guided-recovery/">Guided Recovery</a> <a href="apple-watch/">Apple Watch</a></p>
-                </article>
-                <article>
-                    <span class="use-case-number">03</span>
-                    <h3>Everyday anxiety management</h3>
-                    <p>Use the free-form journal or choose Premium journal templates and the Fear Ladder to reflect at your own pace.</p>
-                    <p class="feature-links"><a href="anxiety-journal/">Anxiety journal</a> <a href="fear-ladder/">Fear Ladder</a></p>
-                </article>
+                <a class="tool breathing" href="/breathing-exercises/">
+                    <div>
+                        <h3>Guided breathing</h3>
+                        <p>Follow visual cues at a comfortable pace. Try 3 free exercises or access all 10 with Premium.</p>
+                        <span class="text-link">Explore breathing</span>
+                    </div>
+                    <picture>
+                        <source type="image/webp" srcset="assets/panic-breathing.webp">
+                        <img src="assets/panic-breathing.jpg" alt="4-7-8 breathing guide" width="478" height="985" loading="lazy">
+                    </picture>
+                </a>
+                <a class="tool grounding" href="/grounding-exercises/">
+                    <div>
+                        <h3>Grounding</h3>
+                        <p>Notice your surroundings with 5-4-3-2-1 and other sensory prompts.</p>
+                        <span class="text-link">Try grounding</span>
+                    </div>
+                    <picture class="device">
+                        <source type="image/webp" srcset="assets/grounding-library-448.webp 448w, assets/grounding-library.webp 640w" sizes="auto, 180px">
+                        <img src="assets/grounding-library.jpg" alt="Grounding exercise library" width="1206" height="2622" loading="lazy">
+                    </picture>
+                </a>
+                <a class="tool journal" href="/anxiety-journal/">
+                    <div>
+                        <h3>Anxiety journal</h3>
+                        <p>Write freely at no cost, or start with a guided Premium template.</p>
+                        <span class="text-link">See the journal</span>
+                    </div>
+                    <picture class="device">
+                        <source type="image/webp" srcset="assets/journal-template-448.webp 448w, assets/journal-template.webp 640w" sizes="auto, 180px">
+                        <img src="assets/journal-template.jpg" alt="My Panic Story guided journal prompt" width="1206" height="2622" loading="lazy">
+                    </picture>
+                </a>
+                <a class="tool ladder" href="/fear-ladder/">
+                    <div>
+                        <h3>Fear Ladder</h3>
+                        <p>Break a feared situation into smaller steps and track your progress at your own pace with Premium.</p>
+                        <span class="text-link">View Fear Ladder</span>
+                    </div>
+                    <picture>
+                        <source type="image/webp" srcset="assets/fear-ladder.webp">
+                        <img src="assets/fear-ladder.jpg" alt="Fear Ladder with a sample rated situation" width="478" height="985" loading="lazy">
+                    </picture>
+                </a>
             </div>
-            <div class="feature-detail">
-                <div>
-                    <p class="eyebrow">SMALL STEPS MATTER</p>
-                    <h3>Make space for progress.</h3>
-                    <p>From learning about panic to gradually facing feared situations, the app helps you keep moving at your own pace.</p>
-                    <p class="section-note">Fear Ladder is included with Premium.</p>
-                </div>
-                <img src="assets/fear-ladder.jpg" alt="The Fear Ladder tool for tracking feared situations" width="478" height="985" loading="lazy">
+            <div class="learning">
+                <h3>Building healthier habits</h3>
+                <p>Explore CBT lessons and track your progress. Premium adds <a href="/guided-recovery/">Guided Recovery</a>, guided meditations and the full lesson library.</p>
+                <a class="text-link" href="/blog/">Read our guides</a>
             </div>
         </div>
     </section>
 
     <section class="watch-section section-space">
         <div class="container watch-inner">
-            <div class="watch-symbol" aria-hidden="true">
-                <svg viewBox="0 0 80 96" fill="none"><path d="M28 22 31 5h18l3 17M28 74l3 17h18l3-17" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="21" width="52" height="54" rx="16" stroke="currentColor" stroke-width="4"/><path d="M29 49c4-8 7-8 11 0s7 8 11 0" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
-            </div>
             <div class="section-copy">
-                <p class="eyebrow">APPLE WATCH <span class="premium-label">PREMIUM</span></p>
-                <h2>Calm, closer at hand.</h2>
-                <p>Premium Watch features include Panic Mode, box breathing, panic facts, 5-4-3-2-1 grounding, and haptic guidance. After subscription status syncs, these activities can run without a live iPhone connection. Purchases are made on iPhone.</p>
+                <p class="kicker">Apple Watch <span>Premium</span></p>
+                <h2>Support is closer than you think.</h2>
+                <p>Feel a gentle tap on your wrist. Premium includes Panic Mode, box breathing, panic facts, 5-4-3-2-1 grounding and haptic guidance.</p>
+                <p>Once your subscription status syncs, these activities work without a live iPhone connection. Purchases are made on iPhone.</p>
+                <a class="text-link" href="/apple-watch/">Explore Apple Watch</a>
             </div>
+            <div class="watch-art" aria-hidden="true"></div>
         </div>
     </section>
 
     <!-- Founder Story + Trust Section -->
-    <section class="trust" id="founder">
+    <section class="trust section-space" id="founder">
         <div class="container">
-            <div class="founder-story fade-in">
-                <h2>Built by someone who's been there</h2>
+            <div class="founder-story">
+                <div class="founder-intro">
+                    <h2>Built by someone who's been there</h2>
+                    <blockquote>&ldquo;I recovered. I found balance. I got my life back.&rdquo;</blockquote>
+                    <p class="founder-name"><strong>Brandon</strong> Founder of Don't Panic</p>
+                </div>
                 <div class="founder-quote">
                     <p>
                         In my twenties, what started as general anxiety became panic attacks and 
@@ -244,132 +283,108 @@
                         the same outcome for anyone else.
                     </p>
                     <p>
-                        I recovered. I found balance. I got my life back. I hope the app can offer a useful
+                        I hope the app can offer a useful
                         starting point for others, too.
                     </p>
-                    <div class="founder-name">&mdash; Brandon, Founder of Don't Panic</div>
                 </div>
             </div>
 
-            <div class="trust-details fade-in">
+            <div class="trust-details">
                 <p class="trust-subtitle">
                     The app offers educational self-help tools inspired by CBT, mindfulness, and exposure techniques; it is not clinical treatment.
                 </p>
-                <div class="trust-badges">
-                    <div class="trust-badge">
-                        <svg class="trust-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
-                        <span>Private CloudKit sync</span>
-                    </div>
-                    <div class="trust-badge">
-                        <svg class="trust-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                        <span>Self-Help Education</span>
-                    </div>
-                    <div class="trust-badge">
-                        <svg class="trust-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
-                        <span>Core tools work offline</span>
-                    </div>
-                    <div class="trust-badge">
-                        <svg class="trust-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg>
-                        <span>Apple Watch</span>
-                    </div>
-                </div>
+                <p>Core tools work offline. <a href="/privacy.html#cloudkit">How private iCloud sync works</a></p>
             </div>
         </div>
     </section>
 
     <!-- Pricing Section -->
-    <section id="pricing" class="pricing">
+    <section id="pricing" class="pricing section-space">
         <div class="container">
-            <div class="section-header fade-in">
+            <div class="section-header">
                 <h2>Simple, transparent pricing</h2>
-                <p>Start free. Upgrade when you&rsquo;re ready for more support.</p>
+                <p><strong>14 days of Premium access.</strong> No payment information required. No automatic charges.</p>
             </div>
             
             <div class="pricing-plans">
                 <article class="pricing-plan pricing-free">
-                    <p class="plan-eyebrow">ALWAYS HERE FOR YOU</p>
                     <h3>Free</h3>
-                    <p class="plan-price"><strong>$0</strong> <span>forever</span></p>
-                    <p>Practical support whenever you need it. No account or Premium trial required.</p>
+                    <p class="plan-price">$0 forever</p>
+                    <p>Everyday support. No account or subscription required.</p>
                     <ul class="plan-features">
-                        <li>iPhone Panic Button with free guided paths</li>
+                        <li>Always-free guided Panic Button on iPhone</li>
                         <li>Panic facts, resources, and progress</li>
-                        <li>3 breathing exercises, 3 grounding techniques, and the first 3 lessons</li>
+                        <li>3 breathing exercises, 3 grounding techniques and the first 3 lessons</li>
                         <li>Intrusive Thoughts game and Public Speaking situation guide</li>
                         <li>Free-form journaling</li>
                     </ul>
                     <a href="https://apps.apple.com/app/apple-store/id6759459982?pt=128463980&amp;ct=website&amp;mt=8" class="btn plan-cta plan-cta-free">Download Free</a>
                 </article>
                 <article class="pricing-plan pricing-premium">
-                    <p class="plan-eyebrow">MORE SUPPORT, AT YOUR PACE</p>
                     <h3>Premium</h3>
-                    <p>Unlock the complete feature library, including everything in Free.</p>
-                    <div class="premium-prices">
-                        <p><strong>Monthly</strong> <span>Current price shown by Apple</span></p>
-                        <p><strong>Annual</strong> <span>Current price shown by Apple</span></p>
-                    </div>
-                    <p class="billing-detail">Review the current price and billing interval in the StoreKit purchase sheet before confirming. Paid subscriptions renew automatically unless canceled.</p>
-                    <p class="trial-intro"><strong>14 days of Premium access. No payment information required. No automatic charges.</strong></p>
+                    <p class="plan-price">Monthly or annual</p>
+                    <p>Everything in Free, plus the complete feature library.</p>
                     <ul class="plan-features">
-                        <li>3 Guided Recovery programs with 155 activities; preview Day 1</li>
+                        <li>3 Guided Recovery programs, 155 activities</li>
                         <li>10 breathing exercises, 19 grounding techniques, and 52 lessons</li>
-                        <li>250 affirmations, 498 trivia questions, and a guided meditation library</li>
-                        <li>All 4 games, including 3 Premium games beyond the free Intrusive Thoughts game</li>
-                        <li>Premium journal templates, Fear Ladder, and Apple Watch companion</li>
+                        <li>Guided meditations and 250 affirmations</li>
+                        <li>All 4 games and 498 trivia questions</li>
+                        <li>Journal templates, Fear Ladder and Apple Watch</li>
                     </ul>
                     <a href="https://apps.apple.com/app/apple-store/id6759459982?pt=128463980&amp;ct=website&amp;mt=8" class="btn plan-cta plan-cta-premium">Download for Premium</a>
                 </article>
             </div>
-            <p class="trial-detail">The complimentary period starts on first launch and is separate from a paid StoreKit subscription. After 14 days, Premium access ends unless you separately authorize a purchase; free features remain available. No automatic charges apply to the complimentary period.</p>
-        </div>
-        <div class="wave-divider wave-bottom">
-            <svg viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-                <path d="M0 0L48 12.5C96 25 192 50 288 54.2C384 58.3 480 41.7 576 33.3C672 25 768 25 864 33.3C960 41.7 1056 58.3 1152 62.5C1248 66.7 1344 58.3 1392 54.2L1440 50V100H1392C1344 100 1248 100 1152 100C1056 100 960 100 864 100C768 100 672 100 576 100C480 100 384 100 288 100C192 100 96 100 48 100H0V0Z" fill="#f8fafc"/>
-            </svg>
+            <div class="trial-detail">
+                <p><strong>When you first open the app,</strong> your 14 days begin. After that, Premium ends unless you choose to subscribe. All free tools stay available.</p>
+                <p><strong>Paid plans are separate.</strong> Apple shows your local price and billing period before you confirm. Paid subscriptions renew automatically until canceled. <a href="/terms.html#subscriptions">Subscription terms</a></p>
+            </div>
         </div>
     </section>
 
     <!-- FAQ Section -->
-    <section class="faq-section" id="faq">
+    <section class="faq-section section-space" id="faq">
         <div class="container">
-            <h2>Frequently Asked Questions</h2>
-            <p class="section-subtitle">Common questions about managing panic and anxiety</p>
+            <div class="faq-heading">
+                <h2>Frequently Asked Questions</h2>
+                <p>Common questions about managing panic and anxiety</p>
+                <a class="text-link" href="/support.html#faq">Visit the Help Center</a>
+            </div>
             
             <div class="faq-grid">
-                <div class="faq-item">
-                    <h3>How can this app help during a panic attack?</h3>
+                <details class="faq-item">
+                    <summary><h3>How can this app help during a panic attack?</h3></summary>
                     <p>Don't Panic offers guided breathing, grounding, and step-by-step self-help prompts. People respond differently, and no exercise can guarantee that symptoms will stop. The app cannot determine the cause of physical symptoms.</p>
-                </div>
+                </details>
                 
-                <div class="faq-item">
-                    <h3>What are grounding techniques for anxiety?</h3>
+                <details class="faq-item">
+                    <summary><h3>What are grounding techniques for anxiety?</h3></summary>
                     <p>Grounding exercises invite you to notice your surroundings and the present moment. Don't Panic includes techniques such as 5-4-3-2-1 and sensory prompts; they are optional self-help tools, not a guaranteed way to stop panic.</p>
-                </div>
+                </details>
                 
-                <div class="faq-item">
-                    <h3>How does breathing help with panic attacks?</h3>
+                <details class="faq-item">
+                    <summary><h3>How does breathing help with panic attacks?</h3></summary>
                     <p>Some people find a gentle, comfortable breathing pace useful during stress, while others may not. Don't Panic offers optional visual and haptic pacing for breathing patterns; it does not promise to change heart rate or end panic. Stop if an exercise feels uncomfortable.</p>
-                </div>
+                </details>
                 
-                <div class="faq-item">
-                    <h3>What are CBT tools and how do they help anxiety?</h3>
+                <details class="faq-item">
+                    <summary><h3>What are CBT tools and how do they help anxiety?</h3></summary>
                     <p>CBT is a form of professional treatment. Don't Panic includes educational reflection exercises inspired by CBT, but the app is not therapy and does not provide individualized treatment.</p>
-                </div>
+                </details>
                 
-                <div class="faq-item">
-                    <h3>Can I use Don't Panic on Apple Watch?</h3>
+                <details class="faq-item">
+                    <summary><h3>Can I use Don't Panic on Apple Watch?</h3></summary>
                     <p>The Premium Apple Watch companion includes Panic Mode, box breathing, panic facts, 5-4-3-2-1 grounding, and haptic guidance. After subscription status syncs, watch activities can run without a live iPhone connection. Purchases must be made on iPhone.</p>
-                </div>
+                </details>
                 
-                <div class="faq-item">
-                    <h3>Is this app a replacement for professional help?</h3>
+                <details class="faq-item">
+                    <summary><h3>Is this app a replacement for professional help?</h3></summary>
                     <p>No. Don't Panic is a self-help tool designed to complement—not replace—professional care. If you experience frequent panic attacks or severe anxiety, we encourage you to consult with a qualified healthcare provider for personalized guidance.</p>
-                </div>
+                </details>
                 
-                <div class="faq-item">
-                    <h3>Is Don't Panic free to use?</h3>
+                <details class="faq-item">
+                    <summary><h3>Is Don't Panic free to use?</h3></summary>
                     <p>The iPhone Panic Button, panic facts, resources, progress, 3 breathing exercises, 3 grounding techniques, the first 3 lessons, the Intrusive Thoughts game, the Public Speaking guide, and free-form journaling are free. Premium unlocks the complete libraries and Guided Recovery programs. No account is required.</p>
-                </div>
+                </details>
             </div>
             <div class="resources">
                 <h3>Keep learning</h3>
@@ -382,21 +397,12 @@
     </section>
 
     <!-- CTA Section -->
-    <section class="cta">
-        <div class="wave-divider wave-top">
-            <svg viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-                <path d="M0 100L48 87.5C96 75 192 50 288 41.7C384 33.3 480 41.7 576 50C672 58.3 768 66.7 864 66.7C960 66.7 1056 58.3 1152 50C1248 41.7 1344 33.3 1392 29.2L1440 25V0H1392C1344 0 1248 0 1152 0C1056 0 960 0 864 0C768 0 672 0 576 0C480 0 384 0 288 0C192 0 96 0 48 0H0V100Z" fill="#f8fafc"/>
-            </svg>
-        </div>
+    <section class="cta section-space">
+        <span class="halo" aria-hidden="true"></span>
         <div class="container">
             <h2>You don't have to face it alone</h2>
             <p>Core panic relief tools are free forever. No account, no credit card.</p>
-            <a href="https://apps.apple.com/app/apple-store/id6759459982?pt=128463980&amp;ct=website&amp;mt=8" class="btn btn-white btn-lg">
-                <svg class="apple-icon" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-                </svg>
-                Download on the App Store
-            </a>
+            <a class="store-badge" href="https://apps.apple.com/app/apple-store/id6759459982?pt=128463980&amp;ct=website&amp;mt=8"><img src="/assets/app-store.svg" width="176" height="59" loading="lazy" alt="Download on the App Store"></a>
         </div>
     </section>
 
@@ -408,38 +414,38 @@
             <div class="footer-content">
                 <div class="footer-brand">
                     <a href="/" class="logo">
-                        <img src="assets/app-logo.png" alt="" class="logo-img" width="120" height="120">
+                        <img src="/assets/app-logo.png" alt="" class="logo-img" width="120" height="120">
                         <span class="logo-text">Don't Panic</span>
                     </a>
                     <p>Your pocket companion for anxiety and panic attacks. Available on iPhone and Apple Watch.</p>
                     <p class="developer-credit">Developed by Game Trail Labs, LLC.</p>
                 </div>
-                
+
                 <div class="footer-links">
                     <div class="footer-column">
                         <h2>App</h2>
-                        <a href="#features">Features</a>
-                        <a href="#pricing">Pricing</a>
+                        <a href="/#features">Features</a>
+                        <a href="/#pricing">Pricing</a>
                         <a href="https://apps.apple.com/app/apple-store/id6759459982?pt=128463980&amp;ct=website&amp;mt=8">Download for iPhone</a>
                     </div>
-                    
+
                     <div class="footer-column">
                         <h2>Resources</h2>
-                        <a href="blog/">Blog</a>
-                        <a href="support.html">Help Center</a>
+                        <a href="/blog/">Blog</a>
+                        <a href="/support.html">Help Center</a>
                         <a href="mailto:support@dont-panic-app.com">Contact Us</a>
-                        <a href="support.html#faq">FAQ</a>
+                        <a href="/support.html#faq">FAQ</a>
                         <a href="mailto:support@dont-panic-app.com">Business Inquiries</a>
                     </div>
-                    
+
                     <div class="footer-column">
                         <h2>Legal</h2>
-                        <a href="privacy.html">Privacy Policy</a>
-                        <a href="terms.html">Terms of Service</a>
+                        <a href="/privacy.html">Privacy Policy</a>
+                        <a href="/terms.html">Terms of Service</a>
                     </div>
                 </div>
             </div>
-            
+
             <div class="footer-bottom">
                 <p>&copy; 2026 Don't Panic. All rights reserved.</p>
                 <p class="disclaimer">This app is not a substitute for professional medical advice, diagnosis, or treatment.</p>
@@ -447,75 +453,5 @@
         </div>
     </footer>
 
-    <script>
-        // Mobile menu toggle with accessibility
-        const menuBtn = document.querySelector('.mobile-menu-btn');
-        const navLinks = document.querySelector('.nav-links');
-        
-        menuBtn.addEventListener('click', function() {
-            const isOpen = navLinks.classList.toggle('active');
-            this.classList.toggle('active');
-            this.setAttribute('aria-expanded', isOpen);
-        });
-
-        // Close menu when a nav link is clicked
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                menuBtn.classList.remove('active');
-                menuBtn.setAttribute('aria-expanded', 'false');
-            });
-        });
-
-        // Close menu when clicking outside
-        document.addEventListener('click', function(e) {
-            if (!menuBtn.contains(e.target) && !navLinks.contains(e.target)) {
-                navLinks.classList.remove('active');
-                menuBtn.classList.remove('active');
-                menuBtn.setAttribute('aria-expanded', 'false');
-            }
-        });
-
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-                });
-            });
-        });
-
-        // --- Navbar scroll effect ---
-        const navbar = document.querySelector('.navbar');
-        let lastScroll = 0;
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 20) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        }, { passive: true });
-
-        // --- Scroll-triggered fade-in animations ---
-        const observerOptions = {
-            threshold: 0.15,
-            rootMargin: '0px 0px -40px 0px'
-        };
-
-        const fadeObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    fadeObserver.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in, .fade-in-children').forEach(el => {
-            fadeObserver.observe(el);
-        });
-
-    </script>
 </body>
 </html>

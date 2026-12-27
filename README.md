@@ -59,7 +59,8 @@ DNS changes can take up to 48 hours to propagate.
 - `support.html` - Support center with FAQ
 - `style.css` - Shared styling
 - `homepage.css` - Homepage-specific layout and responsive styles
-- `feature-pages.css`, `feature-pages.js` - Shared feature landing page styles and mobile navigation
+- `feature-pages.css` - Feature landing page styles
+- `feature-pages.js` - Shared navigation, article reading controls, and homepage screenshot selector
 - Feature directories such as `panic-attack-app/` - Static, indexable feature landing pages
 - `analytics.js` - Google Analytics initialization and App Store click measurement
 - `assets/` - App Store listing crops and optimized captures from the app simulator
@@ -67,15 +68,24 @@ DNS changes can take up to 48 hours to propagate.
 
 The homepage App Store rating is a manually maintained US snapshot. Check
 `https://itunes.apple.com/lookup?id=6759459982&country=us`, then update the
-rating, count, and date together in the `social-proof` section of `index.html`,
-and update `aggregateRating` in the same file's JSON-LD to match. The single star
-is decorative, so it does not need changing as the rating changes.
+score and decorative stars in the `social-proof` section of `index.html`.
+Keep the verified score and count in the same file's `aggregateRating`
+JSON-LD up to date. The homepage strip omits the count and verification date.
+
+All 17 public pages use the layout and design tokens in `style.css`. Keep the
+static navigation and footer consistent across templates. The Latin variable
+Plus Jakarta Sans font is self-hosted under the [SIL Open Font License](assets/plus-jakarta-sans-OFL.txt).
+Use Apple's [official badge](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg)
+unchanged. For raw simulator images use the `device` picture frame with a
+640px WebP source and original JPEG fallback. The homepage also offers
+448px WebP variants for smaller displays. Listing images with existing
+hardware frames must not receive a second bezel.
 The website includes user-provided simulator screenshots catalogued as app
 version 1.2. The supplied source identifies the 7-Day Panic Recovery Starter,
 the 14-Day Sleep Anxiety Program, and the 30-Day CBT Foundation Course. Confirm
 that these screens and feature claims match the exact production build before
-launch. No Apple Watch screenshot was supplied; the Watch page intentionally
-uses text only rather than a fabricated device capture.
+launch. No Apple Watch screenshot was supplied; the Watch section uses
+original abstract artwork rather than a fabricated device capture.
 
 The checked-out iOS Release source contains 11 active guided meditation
 sessions and five additional sessions marked pending/not exposed in the UI.
@@ -110,7 +120,7 @@ downloads. Verify the event in DebugView without using personal information.
 - [ ] Verify the shipped app's CloudKit sync and delete-data behavior; the currently reviewed deletion action does not guarantee removal of existing CloudKit records.
 - [ ] Have qualified clinical reviewers assess health-related article and app copy; do not describe the content as medically reviewed without that review.
 - [ ] Have qualified counsel review the Privacy Policy and Terms, especially deletion disclosures, analytics/consent, jurisdictional rights, and subscription language.
-- [ ] Refresh the manually maintained App Store rating/count snapshot and date in the homepage and its JSON-LD.
+- [ ] Verify the homepage App Store score and refresh the score and count in its JSON-LD.
 - [ ] Review GA4 consent, retention, enhanced measurement, and outbound-click event behavior in the live property.
 - [ ] Recheck public social account URLs and any links that require Search Console or App Store Connect access.
 

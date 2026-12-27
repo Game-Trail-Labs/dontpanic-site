@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" fill="none">
+  <defs>
+    <linearGradient id="sea" x1="0" x2="1" y1="0" y2=".2">
+      <stop stop-color="#63b8f5" stop-opacity="0"/>
+      <stop offset=".28" stop-color="#78bfff"/>
+      <stop offset=".55" stop-color="#aefff3"/>
+      <stop offset=".84" stop-color="#688fea"/>
+      <stop offset="1" stop-color="#87aaff" stop-opacity="0"/>
+    </linearGradient>
+    <path id="crest" d="M0 270C183 254 208 413 352 196S532 206 760 206"/>
+    <g id="fold" stroke="url(#sea)" stroke-width="1.4">
+      <use href="#crest"/>
+      <use href="#crest" transform="rotate(3 386 245)"/>
+      <use href="#crest" transform="rotate(6 386 245)"/>
+      <use href="#crest" transform="rotate(9 386 245)"/>
+      <use href="#crest" transform="rotate(12 386 245)"/>
+    </g>
+  </defs>
+  <use href="#fold" transform="rotate(-39 386 245)" opacity=".18"/>
+  <use href="#fold" transform="rotate(-24 386 245)" opacity=".34"/>
+  <use href="#fold" transform="rotate(-9 386 245)" opacity=".65"/>
+  <use href="#fold" transform="rotate(6 386 245)" opacity=".9"/>
+  <use href="#fold" transform="rotate(21 386 245)" opacity=".58"/>
+  <use href="#fold" transform="rotate(36 386 245)" opacity=".24"/>
+</svg>
