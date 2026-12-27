@@ -1,19 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KNSSRLJZL7"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-KNSSRLJZL7');
-    </script>
+    <script defer src="analytics.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Support - Don't Panic App</title>
-    <meta name="description" content="Get help with Don't Panic app. FAQs, contact support, and troubleshooting guides.">
+    <meta name="description" content="Get help with Don't Panic: free features, Premium access, Apple Watch, privacy, and troubleshooting.">
     
+    <link rel="canonical" href="https://dont-panic-app.com/support.html">
+
     <!-- Open Graph -->
     <meta property="og:title" content="Support - Don't Panic App">
     <meta property="og:description" content="Get help with Don't Panic app. FAQs, contact support, and troubleshooting guides.">
@@ -25,9 +20,9 @@
     <meta name="twitter:description" content="Get help with Don't Panic app. FAQs, contact support, and troubleshooting guides.">
     <meta name="twitter:image" content="https://dont-panic-app.com/og-image.png">
     
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="icon" type="image/png" href="assets/favicon-64.png" sizes="64x64">
     <link rel="apple-touch-icon" href="app-icon.png">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=9">
     <style>
         .support-grid {
             display: grid;
@@ -56,7 +51,7 @@
             margin-bottom: 1rem;
         }
         
-        .support-card h3 {
+        .support-card h2 {
             margin-bottom: 0.5rem;
         }
         
@@ -83,7 +78,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            min-height: 44px;
+            list-style: none;
         }
+
+        .faq-question::-webkit-details-marker { display: none; }
         
         .faq-question::after {
             content: '+';
@@ -92,18 +91,13 @@
             transition: transform 0.3s;
         }
         
-        .faq-item.active .faq-question::after {
+        .faq-item[open] .faq-question::after {
             transform: rotate(45deg);
         }
         
         .faq-answer {
             padding-top: 1rem;
             color: var(--gray-600);
-            display: none;
-        }
-        
-        .faq-item.active .faq-answer {
-            display: block;
         }
         
         .contact-section {
@@ -129,7 +123,7 @@
             gap: 0.5rem;
             font-size: 1.25rem;
             font-weight: 600;
-            color: var(--primary);
+            color: #205b98;
         }
         
         @media (max-width: 768px) {
@@ -138,13 +132,22 @@
             }
         }
     </style>
+    <noscript><style>
+        @media (max-width: 768px) {
+            .navbar { position: static; }
+            .nav-container { height: auto; flex-wrap: wrap; padding-top: .75rem; padding-bottom: .75rem; }
+            .nav-links { display: flex; position: static; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 0; border: 0; box-shadow: none; }
+            .nav-links a { padding: .5rem; }
+            .mobile-menu-btn { display: none; }
+        }
+    </style></noscript>
 </head>
 <body>
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container nav-container">
             <a href="/" class="logo">
-                <img src="app-icon.png" alt="Don't Panic" class="logo-img">
+                <img src="assets/app-logo.png" alt="" class="logo-img" width="120" height="120">
                 <span class="logo-text">Don't Panic</span>
             </a>
             <div class="nav-links">
@@ -164,6 +167,7 @@
         </div>
     </nav>
 
+    <main>
     <!-- Page Header -->
     <section class="page-header">
         <div class="container">
@@ -180,30 +184,30 @@
             <div class="support-grid">
                 <div class="support-card">
                     <div class="support-icon">📧</div>
-                    <h3>Email Support</h3>
-                    <p>Get help from our team within 24-48 hours.</p>
+                    <h2>Email Support</h2>
+                    <p>Get help with the app, purchases, and privacy questions.</p>
                     <a href="mailto:support@dont-panic-app.com" class="btn btn-secondary">Contact Us</a>
                 </div>
                 
                 <div class="support-card">
                     <div class="support-icon">📖</div>
-                    <h3>FAQ</h3>
+                    <h2>FAQ</h2>
                     <p>Find answers to common questions below.</p>
                     <a href="#faq" class="btn btn-secondary">View FAQ</a>
                 </div>
                 
                 <div class="support-card">
                     <div class="support-icon">⭐</div>
-                    <h3>Feature Requests</h3>
+                    <h2>Feature Requests</h2>
                     <p>Have an idea? We'd love to hear it!</p>
-                    <a href="mailto:feedback@dont-panic-app.com" class="btn btn-secondary">Send Feedback</a>
+                    <a href="mailto:support@dont-panic-app.com" class="btn btn-secondary">Send Feedback</a>
                 </div>
                 
                 <div class="support-card">
                     <div class="support-icon">💼</div>
-                    <h3>Business Inquiries</h3>
+                    <h2>Business Inquiries</h2>
                     <p>Partnerships, commercial licensing, and other opportunities.</p>
-                    <a href="mailto:inquiries@dont-panic-app.com" class="btn btn-secondary">Get in Touch</a>
+                    <a href="mailto:support@dont-panic-app.com" class="btn btn-secondary">Get in Touch</a>
                 </div>
             </div>
             
@@ -211,37 +215,47 @@
             <div id="faq" class="faq-section">
                 <h2 style="text-align: center; margin-bottom: 2rem;">Frequently Asked Questions</h2>
                 
-                <div class="faq-item">
-                    <div class="faq-question">What is Don't Panic?</div>
+                <details class="faq-item">
+                    <summary class="faq-question">What is Don't Panic?</summary>
                     <div class="faq-answer">
-                        Don't Panic is a mobile app designed to help you manage anxiety and panic attacks. 
-                        It provides guided breathing exercises, grounding techniques, meditations, educational 
-                        lessons, journaling, and progress tracking—all based on evidence-based approaches 
-                        like Cognitive Behavioral Therapy (CBT) and mindfulness.
+                        Don't Panic is an educational self-help app with a guided Panic Button, breathing and
+                        grounding tools, lessons, journaling, and progress features. It does not diagnose a
+                        condition or replace professional care.
                     </div>
-                </div>
+                </details>
                 
-                <div class="faq-item">
-                    <div class="faq-question">Is Don't Panic free?</div>
+                <details class="faq-item">
+                    <summary class="faq-question">Is Don't Panic free?</summary>
                     <div class="faq-answer">
-                        Yes! The core panic relief tools are free forever, including the Panic Button with 
-                        8-phase guidance, basic breathing exercises, and the 5-4-3-2-1 grounding technique. 
-                        Premium features like the full lesson library, meditations, journal, and goals 
-                        require a subscription after a 14-day free trial.
+                        Yes. Free features include the iPhone Panic Button with guided paths; panic facts,
+                        resources, and progress; 3 breathing exercises; 3 grounding techniques; the first
+                        3 lessons; the Intrusive Thoughts game; the Public Speaking situation guide; and
+                        free-form journaling. Premium unlocks the complete feature library and Guided Recovery.
+                        No account is required.
                     </div>
-                </div>
+                </details>
                 
-                <div class="faq-item">
-                    <div class="faq-question">How much does Premium cost?</div>
+                <details class="faq-item">
+                    <summary class="faq-question">How much does Premium cost?</summary>
                     <div class="faq-answer">
-                        Premium is available as a monthly subscription ($6.99/month) or annual subscription 
-                        ($49.99/year). The annual plan saves you 40% compared to paying monthly. New users 
-                        get a 14-day free trial of all premium features when they first install the app.
+                        Premium has monthly and annual subscription options. Check the in-app StoreKit
+                        purchase sheet for the current localized price and billing period before confirming.
+                        A paid subscription renews automatically until canceled through Apple.
                     </div>
-                </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">How does the 14-day Premium period work?</summary>
+                    <div class="faq-answer">
+                        You receive 14 days of Premium access starting when you first open the app.
+                        No payment information is required and the complimentary period does not automatically
+                        charge you. When it ends, Premium access ends and free features remain available.
+                        A paid subscription requires a separate purchase confirmation through Apple.
+                    </div>
+                </details>
                 
-                <div class="faq-item">
-                    <div class="faq-question">How do I cancel my subscription?</div>
+                <details class="faq-item">
+                    <summary class="faq-question">How do I cancel my subscription?</summary>
                     <div class="faq-answer">
                         To cancel your subscription:<br><br>
                         1. Open the <strong>Settings</strong> app on your iPhone<br>
@@ -251,10 +265,10 @@
                         5. Tap <strong>Cancel Subscription</strong><br><br>
                         You'll continue to have access until the end of your current billing period.
                     </div>
-                </div>
+                </details>
                 
-                <div class="faq-item">
-                    <div class="faq-question">How do I restore my purchase?</div>
+                <details class="faq-item">
+                    <summary class="faq-question">How do I restore my purchase?</summary>
                     <div class="faq-answer">
                         If you've previously subscribed and need to restore your purchase:<br><br>
                         1. Open the Don't Panic app<br>
@@ -262,77 +276,79 @@
                         3. Tap <strong>Restore Purchases</strong><br><br>
                         Make sure you're signed in with the same Apple ID you used to purchase.
                     </div>
-                </div>
+                </details>
                 
-                <div class="faq-item">
-                    <div class="faq-question">Does the app work offline?</div>
+                <details class="faq-item">
+                    <summary class="faq-question">Does the app work offline?</summary>
                     <div class="faq-answer">
-                        Yes! All features work offline, including the Panic Button, breathing exercises, 
-                        grounding techniques, and lessons. The only feature that requires internet is 
-                        iCloud sync (to sync data across your devices).
+                        The iPhone app's locally available tools can be used without a live connection;
+                        CloudKit sync and StoreKit purchase or restore actions need network access. On Apple
+                        Watch, Premium activities can run without a live iPhone connection after subscription
+                        status has synchronized to the Watch.
                     </div>
-                </div>
+                </details>
                 
-                <div class="faq-item">
-                    <div class="faq-question">Is my data private?</div>
+                <details class="faq-item">
+                    <summary class="faq-question">Is my data private?</summary>
                     <div class="faq-answer">
-                        Absolutely. Your data is stored locally on your device and optionally in your 
-                        personal iCloud account. We do not have access to your journal entries, goals, 
-                        or any personal content. We never sell your data. See our 
-                        <a href="privacy.html">Privacy Policy</a> for details.
+                        App content is stored on your device; selected records may also sync to a private
+                        CloudKit database when iCloud is available. The current in-app delete-data action
+                        clears local app data but is not verified to erase all CloudKit copies. The website
+                        uses Google Analytics separately. See the <a href="privacy.html">Privacy Policy</a>.
                     </div>
-                </div>
+                </details>
                 
-                <div class="faq-item">
-                    <div class="faq-question">How do I sync across devices?</div>
+                <details class="faq-item">
+                    <summary class="faq-question">How do I sync across devices?</summary>
                     <div class="faq-answer">
-                        With Premium, you can sync your data across all your Apple devices using iCloud. 
-                        Make sure you're signed into the same Apple ID on all devices and have iCloud 
-                        enabled for Don't Panic in your device settings.
+                        Selected iPhone records sync through private CloudKit when iCloud is available.
+                        The Watch companion receives subscription/trial status through WatchConnectivity;
+                        it does not sync journal entries.
                     </div>
-                </div>
+                </details>
                 
-                <div class="faq-item">
-                    <div class="faq-question">Is Don't Panic a replacement for therapy?</div>
+                <details class="faq-item">
+                    <summary class="faq-question">Is Don't Panic a replacement for therapy?</summary>
                     <div class="faq-answer">
                         No. Don't Panic is a self-help wellness tool that complements professional treatment, 
                         but it is not a substitute for therapy, counseling, or medical care. If you're 
                         struggling with anxiety or panic disorder, we encourage you to seek help from a 
                         qualified mental health professional.
                     </div>
-                </div>
+                </details>
                 
-                <div class="faq-item">
-                    <div class="faq-question">How do I export my data?</div>
+                <details class="faq-item">
+                    <summary class="faq-question">How do I export my data?</summary>
                     <div class="faq-answer">
-                        Premium users can export their goals and journal entries. Go to the Goals or Journal 
-                        section, tap the menu icon, and select "Export." You can export in JSON, CSV, or 
-                        text format and share via email, Messages, or other apps.
+                        Open Settings and choose Export Data. The export contains a text summary of progress
+                        counts, such as completed lessons, breathing minutes, grounding exercises, and goals
+                        completed. It does not export journal entries.
                     </div>
-                </div>
+                </details>
                 
-                <div class="faq-item">
-                    <div class="faq-question">Does the app support Apple Watch?</div>
+                <details class="faq-item">
+                    <summary class="faq-question">Does the app support Apple Watch?</summary>
                     <div class="faq-answer">
-                        Yes! The Apple Watch companion app gives you quick access to the Panic Button, 
-                        breathing exercises, 5-4-3-2-1 grounding, and affirmations right from your wrist.
+                        Premium Watch features include Panic Mode, box breathing, panic facts,
+                        5-4-3-2-1 grounding, and haptic guidance. Subscription status must sync to the Watch
+                        first; purchases are made on iPhone, not Watch.
                     </div>
-                </div>
+                </details>
                 
-                <div class="faq-item">
-                    <div class="faq-question">I found a bug. How do I report it?</div>
+                <details class="faq-item">
+                    <summary class="faq-question">I found a bug. How do I report it?</summary>
                     <div class="faq-answer">
-                        Please email us at <a href="mailto:bugs@dont-panic-app.com">bugs@dont-panic-app.com</a> 
+                        Please email us at <a href="mailto:support@dont-panic-app.com">support@dont-panic-app.com</a>
                         with a description of the issue, what you expected to happen, your device model, 
                         and iOS version. Screenshots or screen recordings are very helpful!
                     </div>
-                </div>
+                </details>
             </div>
             
             <!-- Contact Section -->
             <div class="contact-section">
                 <h2>Still need help?</h2>
-                <p>Our support team typically responds within 24-48 hours.</p>
+                <p>For help, email our support team.</p>
                 <a href="mailto:support@dont-panic-app.com" class="contact-email">
                     <span>📧</span>
                     <span>support@dont-panic-app.com</span>
@@ -342,13 +358,15 @@
         </div>
     </section>
 
+    </main>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
                     <a href="/" class="logo">
-                        <img src="app-icon.png" alt="Don't Panic" class="logo-img">
+                        <img src="assets/app-logo.png" alt="" class="logo-img" width="120" height="120">
                         <span class="logo-text">Don't Panic</span>
                     </a>
                     <p>Your pocket companion for anxiety and panic attacks.</p>
@@ -356,22 +374,22 @@
                 
                 <div class="footer-links">
                     <div class="footer-column">
-                        <h4>App</h4>
+                        <h2>App</h2>
                         <a href="/#features">Features</a>
                         <a href="/#pricing">Pricing</a>
                         <a href="https://apps.apple.com/app/apple-store/id6759459982?pt=128463980&amp;ct=website&amp;mt=8">Download</a>
                     </div>
                     
                     <div class="footer-column">
-                        <h4>Support</h4>
+                        <h2>Support</h2>
                         <a href="support.html">Help Center</a>
                         <a href="mailto:support@dont-panic-app.com">Contact Us</a>
                         <a href="support.html#faq">FAQ</a>
-                        <a href="mailto:inquiries@dont-panic-app.com">Business Inquiries</a>
+                        <a href="mailto:support@dont-panic-app.com">Business Inquiries</a>
                     </div>
                     
                     <div class="footer-column">
-                        <h4>Legal</h4>
+                        <h2>Legal</h2>
                         <a href="privacy.html">Privacy Policy</a>
                         <a href="terms.html">Terms of Service</a>
                     </div>
@@ -411,13 +429,6 @@
             });
         }
 
-        // FAQ toggle
-        document.querySelectorAll('.faq-question').forEach(question => {
-            question.addEventListener('click', () => {
-                const item = question.parentElement;
-                item.classList.toggle('active');
-            });
-        });
     </script>
 </body>
 </html>

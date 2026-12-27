@@ -1,19 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KNSSRLJZL7"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-KNSSRLJZL7');
-    </script>
+    <script defer src="analytics.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terms of Service - Don't Panic App</title>
     <meta name="description" content="Terms of Service for Don't Panic anxiety and panic attack relief app.">
     
+    <link rel="canonical" href="https://dont-panic-app.com/terms.html">
+
     <!-- Open Graph -->
     <meta property="og:title" content="Terms of Service - Don't Panic App">
     <meta property="og:description" content="Terms of Service for Don't Panic anxiety and panic attack relief app.">
@@ -25,16 +20,25 @@
     <meta name="twitter:description" content="Terms of Service for Don't Panic anxiety and panic attack relief app.">
     <meta name="twitter:image" content="https://dont-panic-app.com/og-image.png">
     
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="icon" type="image/png" href="assets/favicon-64.png" sizes="64x64">
     <link rel="apple-touch-icon" href="app-icon.png">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=9">
+    <noscript><style>
+        @media (max-width: 768px) {
+            .navbar { position: static; }
+            .nav-container { height: auto; flex-wrap: wrap; padding-top: .75rem; padding-bottom: .75rem; }
+            .nav-links { display: flex; position: static; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 0; border: 0; box-shadow: none; }
+            .nav-links a { padding: .5rem; }
+            .mobile-menu-btn { display: none; }
+        }
+    </style></noscript>
 </head>
 <body>
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container nav-container">
             <a href="/" class="logo">
-                <img src="app-icon.png" alt="Don't Panic" class="logo-img">
+                <img src="assets/app-logo.png" alt="" class="logo-img" width="120" height="120">
                 <span class="logo-text">Don't Panic</span>
             </a>
             <div class="nav-links">
@@ -54,6 +58,7 @@
         </div>
     </nav>
 
+    <main>
     <!-- Page Header -->
     <section class="page-header">
         <div class="container">
@@ -66,7 +71,7 @@
     <section class="page-content">
         <div class="container">
             <div class="legal-content">
-                <p class="last-updated">Last Updated: February 11, 2026</p>
+                <p class="last-updated">Last Updated: December 27, 2026</p>
 
                 <p>
                     These Terms of Service (&ldquo;Terms&rdquo;) govern your use of the Don&rsquo;t Panic mobile 
@@ -90,17 +95,17 @@
                     cognitive behavioral therapy (CBT) and mindfulness research. Features include:
                 </p>
                 <ul>
-                    <li>An 8-phase guided panic relief system</li>
+                    <li>An iPhone Panic Button with free guided paths</li>
                     <li>Breathing exercises with visual and haptic guidance</li>
                     <li>Grounding techniques</li>
                     <li>Guided meditations</li>
                     <li>Educational lessons on panic and anxiety</li>
-                    <li>Guided journaling with mood tracking</li>
+                    <li>Free-form journaling and optional Premium templates</li>
                     <li>Goal setting and progress analytics</li>
                     <li>Calming games and trivia</li>
                     <li>Affirmations and panic facts</li>
                     <li>Exposure hierarchy (Fear Ladder) tracker</li>
-                    <li>Apple Watch companion app</li>
+                    <li>Premium Apple Watch companion</li>
                 </ul>
                 <p>
                     Feature availability depends on whether you are using the free tier or a premium subscription.
@@ -140,13 +145,13 @@
 
                 <h2>5. Account and Data</h2>
                 <p>
-                    The App does not require account creation or registration. Your data is stored locally on your 
-                    device using iOS secure storage. If you choose to enable iCloud sync, your data is additionally 
-                    stored in your personal iCloud account under your Apple ID. You are responsible for maintaining 
-                    the security of your device and iCloud account.
+                    The App does not require account creation or registration. App data is stored on your device;
+                    selected records may also sync to the App&rsquo;s private CloudKit database when iCloud is
+                    available. WatchConnectivity sends subscription/trial status to the Watch companion, not
+                    journal content. See the <a href="privacy.html">Privacy Policy</a> for storage and deletion details.
                 </p>
 
-                <h2>6. Subscriptions and Payments</h2>
+                <h2 id="subscriptions">6. Subscriptions and Payments</h2>
 
                 <h3>6.1 Free Features</h3>
                 <p>
@@ -154,42 +159,37 @@
                     remain free indefinitely:
                 </p>
                 <ul>
-                    <li>Full 8-phase Panic Button system</li>
-                    <li>2 breathing exercises (Box Breathing, 4-7-8 Breathing)</li>
-                    <li>2 grounding techniques (5-4-3-2-1 Technique, Ice Cube Technique)</li>
-                    <li>3 recovery lessons</li>
-                    <li>25 panic facts</li>
-                    <li>1 calming game (Intrusive Thoughts)</li>
-                    <li>Progress tracking</li>
+                    <li>iPhone Panic Button with free guided paths</li>
+                    <li>Panic facts, resources, and progress</li>
+                    <li>3 breathing exercises and 3 grounding techniques</li>
+                    <li>The first 3 of 52 lessons</li>
+                    <li>Intrusive Thoughts game and Public Speaking situation guide</li>
+                    <li>Free-form journaling</li>
                 </ul>
 
                 <h3>6.2 Free Trial</h3>
                 <p>
-                    New users receive a 14-day free trial that unlocks all premium features. The trial begins 
-                    automatically when you first open the App. The trial is local to your device and is not an 
-                    App Store subscription trial. No payment information is required to start the trial. After 
-                    14 days, premium features revert to locked status unless you subscribe.
+                    New users receive 14 days of Premium access, beginning when they first open the App. This
+                    complimentary period is separate from an App Store subscription trial and requires no payment
+                    information. <strong>14 days of Premium access. No payment information required. No automatic
+                    charges.</strong> When the period ends, Premium access ends and free features remain available.
+                    A paid plan requires a separate purchase confirmation through Apple&rsquo;s StoreKit flow.
                 </p>
 
                 <h3>6.3 Premium Subscription</h3>
-                <p>The App offers two auto-renewing subscription options through Apple&rsquo;s App Store:</p>
-                <ul>
-                    <li><strong>Monthly:</strong> $6.99 USD per month</li>
-                    <li><strong>Annual:</strong> $49.99 USD per year</li>
-                </ul>
+                <p>The App offers monthly and annual auto-renewing subscription options through Apple&rsquo;s App Store. Current localized prices and billing intervals are shown by StoreKit in the App before purchase.</p>
                 <p>
-                    Prices are in US dollars. Actual charges may vary by region based on exchange rates and 
-                    local App Store pricing. We reserve the right to change pricing; existing subscribers will 
-                    be notified before any price change takes effect on their next renewal.
+                    The price and billing period displayed in Apple&rsquo;s purchase sheet at confirmation apply.
+                    Review them before authorizing a paid subscription.
                 </p>
 
                 <h3>6.4 Payment and Renewal</h3>
                 <p>
-                    Payment is charged to your Apple ID account at confirmation of purchase. Subscriptions 
-                    automatically renew unless you cancel at least 24 hours before the end of the current 
-                    billing period. Your account will be charged for renewal within 24 hours prior to the end 
-                    of the current period at the same rate. We do not have access to your payment details; all 
-                    billing is handled by Apple.
+                    Payment for a paid subscription is charged to your Apple ID account after you confirm the
+                    purchase. Paid subscriptions automatically renew unless you cancel at least 24 hours before
+                    the end of the current billing period. Apple charges for renewal near the end of the period
+                    at the then-current price shown by Apple. We do not have access to your payment details;
+                    all billing is handled by Apple.
                 </p>
 
                 <h3>6.5 Managing and Canceling</h3>
@@ -209,10 +209,12 @@
 
                 <h2>7. User Content</h2>
                 <p>
-                    You retain full ownership of all content you create within the App, including journal entries, 
-                    goals, notes, and any exported data. We do not access, read, review, or use your personal 
-                    content for any purpose. Your content is stored on your device and, if you enable iCloud sync, 
-                    in your personal iCloud account&mdash;neither of which we have access to.
+                    You retain ownership of content you create within the App, including journal entries, goals,
+                    and notes. Content is stored on your device and selected records may sync to your private
+                    CloudKit database. The App does not use a Don't Panic account or company-operated database
+                    for this content. The in-app delete-data action clears local app data but is not verified to
+                    remove all previously synchronized CloudKit records; see the
+                    <a href="privacy.html">Privacy Policy</a>.
                 </p>
 
                 <h2>8. Acceptable Use</h2>
@@ -235,13 +237,11 @@
                 </p>
 
                 <h2>10. Third-Party Services</h2>
-                <p>The App may integrate with the following third-party services:</p>
+                <p>The App uses Apple platform services including:</p>
                 <ul>
-                    <li><strong>Apple HealthKit:</strong> With your explicit permission, the App may write mindful 
-                    minutes to HealthKit. HealthKit data is never shared with third parties or used for advertising.</li>
-                    <li><strong>Apple iCloud:</strong> If you enable sync, your data is stored in your personal 
-                    iCloud account. We have no access to this data.</li>
-                    <li><strong>Apple StoreKit:</strong> Used to process subscription purchases through the App Store.</li>
+                    <li><strong>Apple CloudKit:</strong> Used to synchronize selected records with the App&rsquo;s private database when iCloud is available.</li>
+                    <li><strong>Apple StoreKit:</strong> Used to display and authorize paid subscription purchases.</li>
+                    <li><strong>WatchConnectivity:</strong> Used to share subscription/trial status between iPhone and Apple Watch.</li>
                 </ul>
                 <p>
                     Your use of these services is subject to Apple&rsquo;s terms and privacy policies. We are 
@@ -370,13 +370,15 @@
         </div>
     </section>
 
+    </main>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
                     <a href="/" class="logo">
-                        <img src="app-icon.png" alt="Don't Panic" class="logo-img">
+                        <img src="assets/app-logo.png" alt="" class="logo-img" width="120" height="120">
                         <span class="logo-text">Don't Panic</span>
                     </a>
                     <p>Your pocket companion for anxiety and panic attacks.</p>
@@ -384,22 +386,22 @@
                 
                 <div class="footer-links">
                     <div class="footer-column">
-                        <h4>App</h4>
+                        <h2>App</h2>
                         <a href="/#features">Features</a>
                         <a href="/#pricing">Pricing</a>
                         <a href="https://apps.apple.com/app/apple-store/id6759459982?pt=128463980&amp;ct=website&amp;mt=8">Download</a>
                     </div>
                     
                     <div class="footer-column">
-                        <h4>Support</h4>
+                        <h2>Support</h2>
                         <a href="support.html">Help Center</a>
                         <a href="mailto:support@dont-panic-app.com">Contact Us</a>
                         <a href="support.html#faq">FAQ</a>
-                        <a href="mailto:inquiries@dont-panic-app.com">Business Inquiries</a>
+                        <a href="mailto:support@dont-panic-app.com">Business Inquiries</a>
                     </div>
                     
                     <div class="footer-column">
-                        <h4>Legal</h4>
+                        <h2>Legal</h2>
                         <a href="privacy.html">Privacy Policy</a>
                         <a href="terms.html">Terms of Service</a>
                     </div>

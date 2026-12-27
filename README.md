@@ -57,35 +57,74 @@ DNS changes can take up to 48 hours to propagate.
 - `privacy.html` - Privacy Policy
 - `terms.html` - Terms of Service
 - `support.html` - Support center with FAQ
-- `style.css` - All styling
+- `style.css` - Shared styling
+- `homepage.css` - Homepage-specific layout and responsive styles
+- `feature-pages.css`, `feature-pages.js` - Shared feature landing page styles and mobile navigation
+- Feature directories such as `panic-attack-app/` - Static, indexable feature landing pages
+- `analytics.js` - Google Analytics initialization and App Store click measurement
+- `assets/` - App Store listing crops and optimized captures from the app simulator
 - `CNAME` - Custom domain configuration
+
+The homepage App Store rating is a manually maintained US snapshot. Check
+`https://itunes.apple.com/lookup?id=6759459982&country=us`, then update the
+rating, count, and date together in the `social-proof` section of `index.html`,
+and update `aggregateRating` in the same file's JSON-LD to match. The single star
+is decorative, so it does not need changing as the rating changes.
+The website includes user-provided simulator screenshots catalogued as app
+version 1.2. The supplied source identifies the 7-Day Panic Recovery Starter,
+the 14-Day Sleep Anxiety Program, and the 30-Day CBT Foundation Course. Confirm
+that these screens and feature claims match the exact production build before
+launch. No Apple Watch screenshot was supplied; the Watch page intentionally
+uses text only rather than a fabricated device capture.
+
+The checked-out iOS Release source contains 11 active guided meditation
+sessions and five additional sessions marked pending/not exposed in the UI.
+The site therefore describes a guided meditation library without publishing a
+count. Resolve this against the exact App Store build before claiming the
+provided inventory count of 16. The source worktree is modified and its
+version/build identity has not been matched to the published binary.
+
+Exact monthly and annual subscription prices are not included in website copy
+until verified in App Store Connect. The app fetches localized prices through
+StoreKit; don't restore hard-coded amounts or savings claims without confirming
+the current live configuration.
+
+Website download links send one `app_store_download_click` event with a fixed
+`cta_location` and `cta_id`. For privacy, article paths are grouped as `/blog/`
+and query strings, fragments, and article titles are not sent in this custom event.
+Feature landing pages are similarly grouped under the virtual `/features/` path;
+their in-page download buttons use the shared `feature` CTA identifier.
+Referrers are limited to the origins of the search engines listed in
+`analytics.js`; other referral sources are intentionally omitted.
+Register these parameters as GA4 custom dimensions if needed. Review consent,
+data retention, and enhanced measurement in GA4; its automatic outbound `click`
+event is separate and must not be added to the custom event when counting
+downloads. Verify the event in DebugView without using personal information.
 
 ## To Do Before Launch
 
-- [ ] Add app screenshot (`screenshot.png`)
-- [ ] Add favicon (`favicon.png`)
-- [ ] Update App Store link when app is live
-- [ ] Update email addresses if different from defaults
-- [ ] Review and customize legal documents
-- [ ] Add Google Analytics (optional)
+- [ ] Match the App Store's shipped build number to a clean Release source/Archive; the public version is 1.2, while committed `HEAD` and the modified worktree differ.
+- [ ] Confirm live monthly/annual prices and billing intervals in App Store Connect before adding any numeric pricing or savings claims.
+- [ ] Resolve the 11 active versus 16 claimed guided meditation count against the shipped binary.
+- [ ] Verify simulator screenshots against the shipped build and provide a genuine Apple Watch screenshot if one is desired.
+- [ ] Verify the shipped app's CloudKit sync and delete-data behavior; the currently reviewed deletion action does not guarantee removal of existing CloudKit records.
+- [ ] Have qualified clinical reviewers assess health-related article and app copy; do not describe the content as medically reviewed without that review.
+- [ ] Have qualified counsel review the Privacy Policy and Terms, especially deletion disclosures, analytics/consent, jurisdictional rights, and subscription language.
+- [ ] Refresh the manually maintained App Store rating/count snapshot and date in the homepage and its JSON-LD.
+- [ ] Review GA4 consent, retention, enhanced measurement, and outbound-click event behavior in the live property.
+- [ ] Recheck public social account URLs and any links that require Search Console or App Store Connect access.
 
 ## Customization
 
-### Update App Store Links
-Search and replace `https://apps.apple.com/app/dont-panic` with your actual App Store URL once the app is published.
+### App Store Campaign Link
+Preserve the campaign parameters on every download CTA:
+`https://apps.apple.com/app/apple-store/id6759459982?pt=128463980&ct=website&mt=8`
 
-### Update Email Addresses
-Default emails used:
-- `support@dont-panic-app.com`
-- `privacy@dont-panic-app.com`
-- `feedback@dont-panic-app.com`
-- `bugs@dont-panic-app.com`
-- `inquiries@dont-panic-app.com`
+Support contact used throughout the site: `support@dont-panic-app.com`.
 
-You can use email forwarding to route all these to one inbox.
-
-### Add Screenshot
-Replace `screenshot.png` with an actual iPhone screenshot of your app (ideally from the panic button or home screen).
+### Update Screenshots
+Replace the images in `assets/` with verified current app screenshots when they
+become available, and update the accompanying alt text in `index.html`.
 
 ## Domain Recommendations
 
