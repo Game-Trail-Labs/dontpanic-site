@@ -1,0 +1,297 @@
+/* Apple Watch mockups and coastal brand imagery (homepage + /apple-watch/). */
+
+/* Graphite case built in CSS; the screenshot inside is never scaled out of ratio or filtered. */
+.watch {
+    --band: #191c22;
+    position: relative;
+    width: 100%;
+    margin: 0;
+}
+.watch::before, .watch::after {
+    content: "";
+    position: absolute;
+    left: 15%;
+    width: 70%;
+    height: 24%;
+    background: linear-gradient(90deg, #0f1115, var(--band) 18%, #262a32 50%, var(--band) 82%, #0f1115);
+}
+.watch::before {
+    bottom: 96%;
+    border-radius: 14% 14% 0 0 / 30% 30% 0 0;
+    -webkit-mask-image: linear-gradient(to top, #000 25%, transparent 92%);
+    mask-image: linear-gradient(to top, #000 25%, transparent 92%);
+}
+.watch::after {
+    top: 96%;
+    border-radius: 0 0 14% 14% / 0 0 30% 30%;
+    -webkit-mask-image: linear-gradient(#000 25%, transparent 92%);
+    mask-image: linear-gradient(#000 25%, transparent 92%);
+}
+.watch-case {
+    position: relative;
+    z-index: 1;
+    padding: 6.5%;
+    border-radius: 27% / 23%;
+    background:
+        linear-gradient(150deg, #6b7280 0%, #2f343d 16%, #16191e 48%, #23272e 78%, #555c69 100%);
+    box-shadow:
+        inset 0 0 0 1px #ffffff29,
+        inset 0 2px 2px #ffffff1f,
+        inset 0 -4px 8px #00000099,
+        0 2px 3px #00000059,
+        0 22px 32px -14px #000814b3,
+        0 48px 80px -28px #00081ccc;
+}
+/* Digital Crown and side button */
+.watch-case::before, .watch-case::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 100%;
+}
+.watch-case::before {
+    top: 22%;
+    width: 4.5%;
+    height: 15%;
+    margin-left: -1%;
+    border-radius: 2px 35% 35% 2px / 2px 20% 20% 2px;
+    background:
+        repeating-linear-gradient(#7b818d 0 1.5px, #2b2f37 1.5px 3px),
+        #4a505b;
+    box-shadow: inset -2px 0 3px #0008;
+}
+.watch-case::after {
+    top: 46%;
+    width: 2.4%;
+    height: 20%;
+    margin-left: -.8%;
+    border-radius: 0 40% 40% 0 / 0 10% 10% 0;
+    background: linear-gradient(90deg, #2a2e35, #5a616d 70%, #383d46);
+}
+.watch-glass {
+    padding: 4.5%;
+    border-radius: 23% / 19.5%;
+    background: #000;
+    box-shadow: inset 0 0 0 1px #ffffff14, inset 0 1px 6px #ffffff0d;
+}
+.watch-glass img {
+    width: 100%;
+    height: auto;
+    border-radius: 17% / 14.5%;
+    background: #000;
+}
+
+/* Two staggered watches: back left/up, front right/down. */
+.watch-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+}
+.watch-stage .watch { position: absolute; }
+.watch-stage .watch-back { top: 5%; left: 6%; width: 41%; }
+.watch-stage .watch-front { right: 7%; bottom: 7%; width: 49%; z-index: 1; }
+.watch-stage::before {
+    content: "";
+    position: absolute;
+    inset: 12% 4% 4% 10%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, #47d4df33, #2f8fd01a 55%, transparent);
+    pointer-events: none;
+}
+
+/* Coastal landscape layer. Overlays keep text on solid sapphire/navy. */
+.coastal-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    background: var(--midnight-navy);
+}
+.coastal-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.coastal-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+/* Homepage Watch showcase */
+.watch-section {
+    color: #dce8f8;
+    background: var(--midnight-navy);
+}
+.watch-section .coastal-bg img { object-position: 84% 52%; }
+.watch-section .coastal-bg::after {
+    background:
+        linear-gradient(var(--midnight-navy), #0c1b3500 22%, #0c1b3500 74%, var(--midnight-navy)),
+        linear-gradient(90deg, var(--midnight-navy) 0%, #0c1b35f2 32%, #0b2a5ea6 58%, #0b2f6b80 100%);
+}
+.watch-inner { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 54%); align-items: center; max-width: 70rem; }
+.watch-section h2 { color: white; }
+.watch-section .section-copy h2 { max-width: 13ch; }
+.watch-section .section-copy p { max-width: 31rem; }
+.watch-section .lead { font-size: clamp(1.125rem, 1rem + .4vw, 1.3125rem); color: #eef5ff; line-height: 1.6; }
+.watch-section .kicker { color: var(--soft-aqua); }
+.watch-section .kicker span { color: #e0ecff; background: #243f66; }
+.watch-facts { list-style: none; margin-top: var(--space-6); display: grid; gap: var(--space-3); font-size: 1rem; }
+.watch-facts li { display: flex; gap: .75rem; line-height: 1.55; }
+.watch-facts li::before {
+    content: "";
+    flex: none;
+    width: .5rem;
+    height: .5rem;
+    margin-top: .55em;
+    border-radius: 50%;
+    background: var(--soft-aqua);
+    box-shadow: 0 0 0 4px #a8e4e01f;
+}
+.watch-facts strong { color: white; font-weight: 650; }
+.watch-note { margin-top: var(--space-4); font-size: var(--small); color: #b9cbe3; }
+.btn-watch {
+    margin-top: var(--space-8);
+    background: #eaf8ff;
+    color: var(--midnight-navy);
+}
+.btn-watch::after { content: "\2192" / ""; transition: transform var(--transition); }
+.btn-watch:hover { background: white; color: var(--midnight-navy); }
+@media (hover: hover) { .btn-watch:hover::after { transform: translateX(3px); } }
+.watch-section .watch-stage { justify-self: end; width: min(100%, 36rem); }
+
+@media (max-width: 51rem) {
+    .watch-inner { grid-template-columns: 1fr; gap: 1rem; max-width: 36rem; }
+    .watch-section .coastal-bg { top: 38%; }
+    .watch-section .coastal-bg img { object-position: 80% 60%; }
+    .watch-section .coastal-bg::after {
+        background: linear-gradient(var(--midnight-navy), #0c1b35b3 30%, #0d2347a6 70%, var(--midnight-navy));
+    }
+    .watch-section .watch-stage { justify-self: center; width: min(100%, 30rem); margin-top: 2.5rem; }
+}
+@media (max-width: 36rem) {
+    .watch-stage { aspect-ratio: .92; }
+    .watch-stage .watch-back { top: 5%; left: 0; width: 50%; }
+    .watch-stage .watch-front { right: 0; bottom: 5%; width: 66%; }
+}
+
+/* Homepage final CTA: panoramic, different crop to the Watch section. */
+.cta {
+    color: #d8e7f8;
+    background: var(--midnight-navy);
+    padding-block: clamp(5rem, 10vw, 9rem);
+}
+.cta .coastal-bg img { object-position: 28% 64%; }
+.cta .coastal-bg::after {
+    background:
+        radial-gradient(ellipse 55% 50% at 50% 45%, #0a1f45b3, #0b2a5e66 60%, transparent),
+        linear-gradient(#0c1b35f2, #0b2a5e8c 34%, #0b33704d 62%, #0c1b35e0);
+}
+.cta h2 { color: white; }
+.cta p { color: #d8e7f8; }
+.cta .halo { opacity: .1; top: 60%; }
+.cta .store-badge { box-shadow: 0 10px 30px -10px #000a; }
+@media (max-width: 36rem) {
+    .cta .coastal-bg img { object-position: 22% 70%; }
+}
+
+/* /apple-watch/ page */
+.watch-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #d8e7f8;
+    background: var(--midnight-navy);
+}
+.watch-hero .coastal-bg img { object-position: 82% 55%; }
+.watch-hero .coastal-bg::after {
+    background:
+        linear-gradient(var(--midnight-navy), #0c1b3500 26%, #0c1b3500 72%, var(--midnight-navy)),
+        linear-gradient(90deg, var(--midnight-navy) 0%, #0c1b35f2 34%, #0b2a5ea6 60%, #0b2f6b80 100%);
+}
+.watch-hero h1 { color: white; }
+.watch-hero .lead { color: #eef5ff; }
+.watch-hero .feature-breadcrumb, .watch-hero .feature-breadcrumb a { color: #c9daef; }
+.watch-hero .feature-breadcrumb a:hover { color: white; }
+.watch-hero .eyebrow { color: var(--soft-aqua); }
+.watch-hero .feature-availability { color: #f1f7ff; }
+.watch-hero .feature-hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.watch-hero .watch-stage { justify-self: end; width: min(100%, 30rem); }
+.watch-hero :focus-visible, .watch-section :focus-visible, .cta :focus-visible { outline-color: var(--soft-aqua); box-shadow: none; }
+@media (max-width: 51rem) {
+    .watch-hero .feature-hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .watch-hero .coastal-bg { top: 40%; }
+    .watch-hero .coastal-bg::after {
+        background: linear-gradient(var(--midnight-navy), #0c1b35b3 30%, #0d2347a6 70%, var(--midnight-navy));
+    }
+    .watch-hero .watch-stage { justify-self: center; width: min(100%, 28rem); }
+}
+
+.watch-showcase {
+    padding-block: var(--section);
+    background: radial-gradient(ellipse at 50% 0%, #e3f3fb, transparent 60%), var(--warm-white);
+}
+.watch-showcase-header { max-width: 44rem; margin: 0 auto var(--space-12); text-align: center; }
+.watch-showcase-header p { margin-top: var(--space-4); text-wrap: balance; }
+.watch-features {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+.watch-feature { display: grid; justify-items: center; align-content: start; text-align: center; }
+.watch-feature .watch { width: min(100%, 13.5rem); margin-bottom: 1.75rem; }
+.watch-feature .watch::before, .watch-feature .watch::after { content: none; }
+.watch-feature .watch-case {
+    box-shadow:
+        inset 0 0 0 1px #ffffff29,
+        inset 0 2px 2px #ffffff1f,
+        inset 0 -4px 8px #00000099,
+        0 2px 3px #0c1b3540,
+        0 18px 28px -14px #0c1b3570,
+        0 36px 60px -30px #1a4d8a59;
+}
+.watch-feature-label {
+    font-size: .8125rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--link);
+}
+.watch-feature h3 { margin: .5rem 0 .625rem; font-size: 1.3125rem; }
+.watch-feature p:last-child { font-size: 1rem; line-height: 1.6; max-width: 17rem; }
+.watch-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+    margin-top: clamp(3rem, 6vw, 5rem);
+}
+.watch-highlights article {
+    padding: clamp(1.5rem, 2.5vw, 2rem);
+    border-radius: var(--panel);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+.watch-highlights h3 { font-size: 1.1875rem; margin-bottom: .5rem; }
+.watch-highlights p { font-size: 1rem; line-height: 1.6; }
+.watch-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #dff3ff, #cdf2ee);
+    color: var(--link);
+}
+.watch-icon svg { width: 1.375rem; height: 1.375rem; }
+.feature-body.watch-safety { padding-bottom: 0; }
+.feature-body.watch-safety .feature-safety { margin-bottom: 0; }
+@media (max-width: 64rem) {
+    .watch-features { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 40rem; margin-inline: auto; }
+    .watch-highlights { grid-template-columns: 1fr; max-width: 40rem; margin-inline: auto; }
+}
+@media (max-width: 36rem) {
+    .watch-features { grid-template-columns: 1fr; gap: 3rem; }
+    .watch-feature .watch { width: min(68vw, 15rem); }
+}

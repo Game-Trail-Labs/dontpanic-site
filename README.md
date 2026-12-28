@@ -60,6 +60,7 @@ DNS changes can take up to 48 hours to propagate.
 - `style.css` - Shared styling
 - `homepage.css` - Homepage-specific layout and responsive styles
 - `feature-pages.css` - Feature landing page styles
+- `watch.css` - CSS Apple Watch frames and coastal landscape treatment (homepage Watch section and final CTA, `/apple-watch/`)
 - `feature-pages.js` - Shared navigation, article reading controls, and homepage screenshot selector
 - Feature directories such as `panic-attack-app/` - Static, indexable feature landing pages
 - `analytics.js` - Legacy first-party analytics cookie and obsolete preference cleanup only
@@ -84,8 +85,14 @@ The website includes user-provided simulator screenshots catalogued as app
 version 1.2. The supplied source identifies the 7-Day Panic Recovery Starter,
 the 14-Day Sleep Anxiety Program, and the 30-Day CBT Foundation Course. Confirm
 that these screens and feature claims match the exact production build before
-launch. No Apple Watch screenshot was supplied; the Watch section uses
-original abstract artwork rather than a fabricated device capture.
+launch.
+
+Apple Watch screenshots (46mm, 416×496) live unmodified in `assets/watch/` and
+are framed by the CSS graphite case in `watch.css`; never resize, crop or edit
+the screenshot files themselves. The coastal landscape is exported to
+`assets/coastal/coastal-landscape-{800,1400,2172}.webp` (WebP quality 72,
+Lanczos resize from the 2172×724 original) and always sits under a sapphire
+overlay so text stays on a dark background.
 
 The checked-out iOS Release source contains 11 active guided meditation
 sessions and five additional sessions marked pending/not exposed in the UI.
@@ -127,7 +134,7 @@ new code/security review and isolated validation.
 - [ ] Match the App Store's shipped build number to a clean Release source/Archive; the public version is 1.2, while committed `HEAD` and the modified worktree differ.
 - [x] Website U.S. pricing: owner confirmed $6.99 monthly and $49.99 billed yearly, corroborated by the public U.S. App Store listing December 27, 2026; prices vary by storefront. Reverify before future changes.
 - [ ] Resolve the 11 active versus 16 claimed guided meditation count against the shipped binary.
-- [ ] Verify simulator screenshots against the shipped build and provide a genuine Apple Watch screenshot if one is desired.
+- [ ] Verify iPhone simulator and Apple Watch screenshots against the shipped build.
 - [ ] Verify the shipped app's CloudKit sync and delete-data behavior; the currently reviewed deletion action does not guarantee removal of existing CloudKit records.
 - [ ] Have qualified clinical reviewers assess health-related article and app copy; do not describe the content as medically reviewed without that review.
 - [ ] Have qualified counsel review the Privacy Policy and Terms, especially deletion disclosures, analytics/consent, jurisdictional rights, and subscription language.

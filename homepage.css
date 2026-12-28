@@ -297,18 +297,6 @@
     .tool:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
     .tool:hover .text-link::after { transform: translateX(4px); }
 }
-.watch-section { color: #e2edfc; background: radial-gradient(ellipse at 78% 50%, #154d70 0%, #112d53 26%, transparent 58%), var(--midnight-navy); }
-.watch-inner { display: grid; grid-template-columns: 47% 53%; align-items: center; max-width: 70rem; }
-.watch-section h2 { color: white; }
-.watch-section .text-link, .watch-section .kicker { color: var(--soft-aqua); }
-.watch-section .text-link { margin-top: var(--space-6); }
-.watch-section .kicker span { color: #e0ecff; background: #243f66; }
-.watch-art {
-    width: 126%;
-    aspect-ratio: 760 / 480;
-    background: url("/assets/tide.svg") center / contain no-repeat;
-    mask-image: radial-gradient(ellipse, black 40%, transparent 73%);
-}
 .trust { background: radial-gradient(ellipse at 5% 60%, var(--mist-blue), transparent 52%); }
 .trust .container { max-width: 70rem; }
 .founder-story { display: grid; grid-template-columns: 39% 54%; justify-content: space-between; }
@@ -345,10 +333,8 @@
     .features-heading, .section-header { margin-bottom: 2rem; }
     .tool { padding: 1.5rem; min-height: 16rem; }
     .tool p, .tool .text-link { font-size: var(--small); }
-    .founder-story, .watch-inner { grid-template-columns: 1fr; gap: 2rem; }
-    .watch-section { background: radial-gradient(ellipse at 50% 90%, #174267, transparent 55%), var(--midnight-navy); }
-    .watch-art { width: min(130%, 34rem); justify-self: center; margin: -2rem 0 -3rem; }
-    .watch-inner, .trust .container { max-width: 36rem; }
+    .founder-story { grid-template-columns: 1fr; gap: 2rem; }
+    .trust .container { max-width: 36rem; }
     .founder-intro blockquote { margin: 1.5rem 0 1rem; }
     .trust-details { display: block; margin-top: 1.5rem; }
     .trust-details p + p { margin-top: .75rem; }
@@ -400,7 +386,7 @@
 .resources h3 { width: 100%; margin-bottom: .75rem; }
 .resources a { font-size: var(--small); font-weight: 650; display: flex; align-items: center; min-height: 44px; text-decoration: none; }
 .resources a:hover { text-decoration: underline; }
-.cta { text-align: center; background: linear-gradient(110deg, #b8dcff, #e4f0ff 45%, #b2eeeb); }
+.cta { text-align: center; }
 .cta .halo { width: clamp(48rem, 85vw, 88rem); top: 70%; }
 .cta h2 { margin-inline: auto; max-width: 24ch; }
 .cta p { margin: 1.25rem auto 2rem; text-wrap: balance; }

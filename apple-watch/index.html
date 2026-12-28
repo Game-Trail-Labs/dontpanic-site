@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="/style.css?v=12">
     <script defer src="/feature-pages.js?v=3"></script>
     <link rel="stylesheet" href="/feature-pages.css?v=3">
+    <link rel="stylesheet" href="/watch.css?v=1">
     <script defer src="/analytics.js?v=disabled-1"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://dont-panic-app.com/apple-watch/#webpage","url":"https://dont-panic-app.com/apple-watch/","name":"Don’t Panic for Apple Watch","description":"Explore Premium Don’t Panic Apple Watch features: Panic Mode, box breathing, panic facts, 5-4-3-2-1 grounding, and haptic guidance.","isPartOf":{"@id":"https://dont-panic-app.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dont-panic-app.com/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://dont-panic-app.com/#features"},{"@type":"ListItem","position":3,"name":"Don’t Panic for Apple Watch","item":"https://dont-panic-app.com/apple-watch/"}]}]}</script>
 </head>
@@ -48,21 +49,96 @@
         </div>
     </nav>
     <main id="main">
-        <section class="feature-hero">
+        <section class="feature-hero watch-hero">
+            <picture class="coastal-bg" aria-hidden="true">
+                <img src="/assets/coastal/coastal-landscape-1400.webp" srcset="/assets/coastal/coastal-landscape-800.webp 800w, /assets/coastal/coastal-landscape-1400.webp 1400w, /assets/coastal/coastal-landscape-2172.webp 2172w" sizes="100vw" width="2172" height="724" alt="" fetchpriority="low" decoding="async">
+            </picture>
             <div class="container">
                 <div class="feature-breadcrumb"><a href="/">Home</a> &rarr; <a href="/#features">Features</a> &rarr; Don’t Panic for Apple Watch</div>
-                <div class="feature-hero-grid no-image">
+                <div class="feature-hero-grid">
                     <div><p class="eyebrow">APPLE WATCH COMPANION</p><h1>Don’t Panic for Apple Watch</h1>
                         <p class="lead">The Premium Watch companion puts Panic Mode, box breathing, panic facts, 5-4-3-2-1 grounding, and haptic guidance on your wrist.</p>
                         <p class="feature-availability">Apple Watch features require Premium. Purchases are made on iPhone, not on Watch.</p>
                         <div class="feature-download"><a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6759459982?pt=128463980&amp;ct=website&amp;mt=8">Download on the App Store</a></div>
                     </div>
-
+                    <div class="watch-stage">
+                        <figure class="watch watch-back">
+                            <div class="watch-case"><div class="watch-glass">
+                                <img src="/assets/watch/panic-breathing.webp" width="416" height="496" alt="Box Breathing on Apple Watch showing the Hold phase, a Pause button and Cycle 1" decoding="async">
+                            </div></div>
+                        </figure>
+                        <figure class="watch watch-front">
+                            <div class="watch-case"><div class="watch-glass">
+                                <img src="/assets/watch/panic-welcome.webp" width="416" height="496" alt="Panic Mode on Apple Watch saying I'm here with you, with a Start Breathing button" fetchpriority="high">
+                            </div></div>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="feature-body watch-safety">
+            <p class="feature-safety"><strong>Health and safety:</strong> Don’t assume symptoms are caused by panic. For sudden, severe or persistent chest pain, pain spreading to the arm, neck or jaw, or severe difficulty breathing, call emergency services now and do not drive yourself. Seek prompt medical evaluation for new, changing or unfamiliar symptoms. This app is not a substitute for diagnosis or professional care.</p>
+        </div>
+        <section class="watch-showcase" aria-labelledby="watch-showcase-title">
+            <div class="container">
+                <div class="watch-showcase-header">
+                    <h2 id="watch-showcase-title">Calm guidance, one step at a time</h2>
+                    <p>Panic Mode on Apple Watch moves from a reassuring welcome to breathing, grounding and a gentle check-in.</p>
+                </div>
+                <ol class="watch-features">
+                    <li class="watch-feature">
+                        <figure class="watch"><div class="watch-case"><div class="watch-glass">
+                            <img src="/assets/watch/panic-welcome.webp" width="416" height="496" alt="Panic Mode welcome screen: I'm here with you, with a Start Breathing button" loading="lazy" decoding="async">
+                        </div></div></figure>
+                        <p class="watch-feature-label">Panic Welcome</p>
+                        <h3>A reassuring first step.</h3>
+                        <p>Panic Mode opens with a calm message and one clear button to start breathing.</p>
+                    </li>
+                    <li class="watch-feature">
+                        <figure class="watch"><div class="watch-case"><div class="watch-glass">
+                            <img src="/assets/watch/panic-breathing.webp" width="416" height="496" alt="Box Breathing screen showing Hold 3, Pause and Cycle 1" loading="lazy" decoding="async">
+                        </div></div></figure>
+                        <p class="watch-feature-label">Breathing</p>
+                        <h3>Follow the rhythm.</h3>
+                        <p>Box breathing counts each phase and cycle, with optional haptic taps to help you keep pace.</p>
+                    </li>
+                    <li class="watch-feature">
+                        <figure class="watch"><div class="watch-case"><div class="watch-glass">
+                            <img src="/assets/watch/grounding.webp" width="416" height="496" alt="Grounding step 1 of 5: 5 things you can see, with a Next button" loading="lazy" decoding="async">
+                        </div></div></figure>
+                        <p class="watch-feature-label">Grounding</p>
+                        <h3>Reconnect with your surroundings.</h3>
+                        <p>The 5-4-3-2-1 exercise guides your attention through your senses, one step at a time.</p>
+                    </li>
+                    <li class="watch-feature">
+                        <figure class="watch"><div class="watch-case"><div class="watch-glass">
+                            <img src="/assets/watch/check-in.webp" width="416" height="496" alt="Check-in asking How are you feeling? with Better, I'm Done and Keep Going buttons" loading="lazy" decoding="async">
+                        </div></div></figure>
+                        <p class="watch-feature-label">Check-in</p>
+                        <h3>Continue at your own pace.</h3>
+                        <p>When you’re ready, choose whether you’re done or would like to keep going.</p>
+                    </li>
+                </ol>
+                <div class="watch-highlights">
+                    <article>
+                        <span class="watch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h2m12 0h2M7.5 7.5l1.4 1.4m6.2 6.2 1.4 1.4m0-9-1.4 1.4m-6.2 6.2-1.4 1.4"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+                        <h3>Haptic guidance</h3>
+                        <p>Gentle taps on your wrist can help you keep pace with box breathing, alongside the on-screen count.</p>
+                    </article>
+                    <article>
+                        <span class="watch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></span>
+                        <h3>No live iPhone connection needed</h3>
+                        <p>After your subscription status has synchronized to the Watch, activities can run without a live iPhone connection. Connect to your paired iPhone for that first sync.</p>
+                    </article>
+                    <article>
+                        <span class="watch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></span>
+                        <h3>Included with Premium</h3>
+                        <p>Apple Watch features require Premium. Purchases and subscription management happen on iPhone through Apple; nothing can be bought on the Watch.</p>
+                    </article>
                 </div>
             </div>
         </section>
         <div class="feature-body">
-            <p class="feature-safety"><strong>Health and safety:</strong> Don’t assume symptoms are caused by panic. For sudden, severe or persistent chest pain, pain spreading to the arm, neck or jaw, or severe difficulty breathing, call emergency services now and do not drive yourself. Seek prompt medical evaluation for new, changing or unfamiliar symptoms. This app is not a substitute for diagnosis or professional care.</p>
 
         <section><h2>What is available on Apple Watch?</h2>
         <p>Premium includes Panic Mode, box breathing, panic facts, 5-4-3-2-1 grounding, and haptic guidance. The iPhone Panic Button remains free. No purchases can be made from the Watch app.</p>
