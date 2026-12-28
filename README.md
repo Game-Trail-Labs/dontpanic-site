@@ -67,11 +67,15 @@ DNS changes can take up to 48 hours to propagate.
 - `assets/` - App Store listing crops and optimized captures from the app simulator
 - `CNAME` - Custom domain configuration
 
-The homepage App Store rating is a manually maintained US snapshot. Check
-`https://itunes.apple.com/lookup?id=6759459982&country=us`, then update the
-score and decorative stars in the `social-proof` section of `index.html`.
-Keep the verified score and count in the same file's `aggregateRating`
-JSON-LD up to date. The homepage strip omits the count and verification date.
+The homepage App Store rating and review count are refreshed daily from
+`https://itunes.apple.com/lookup?id=6759459982&country=us` by the
+`Update App Store rating` GitHub Actions workflow, which runs
+`scripts/update-app-store-rating.js`, commits `index.html` only when the
+values change, and requests a Pages build. The script rewrites the
+`app-store-rating` marker block in the `social-proof` section and the
+`aggregateRating` JSON-LD together, and makes no changes if Apple's response
+is missing or implausible. Run it locally with
+`node scripts/update-app-store-rating.js`, or trigger the workflow manually.
 
 All 17 public pages use the layout and design tokens in `style.css`. Keep the
 static navigation and footer consistent across templates. The Latin variable
@@ -124,8 +128,8 @@ The existing App Store campaign links are unchanged; Search Console and
 Apple's campaign reporting remain independent of website analytics. No
 production GA4 property settings or historical data were changed.
 
-Run the cleanup and no-transmission regression tests with
-`node --test tests/website-privacy.test.js`. Do not reintroduce website
+Run the privacy cleanup, no-transmission and App Store rating tests with
+`node --test tests/*.test.js`. Do not reintroduce website
 analytics without separate owner approval, provider-policy and privacy review,
 new code/security review and isolated validation.
 

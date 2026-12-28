@@ -148,7 +148,7 @@
     background: var(--soft-aqua);
     box-shadow: 0 0 0 4px #a8e4e01f;
 }
-.watch-facts strong { color: white; font-weight: 650; }
+.watch-facts strong { display: block; color: white; font-weight: 650; }
 .watch-note { margin-top: var(--space-4); font-size: var(--small); color: #b9cbe3; }
 .btn-watch {
     margin-top: var(--space-8);
@@ -262,8 +262,10 @@
 .watch-feature p:last-child { font-size: 1rem; line-height: 1.6; max-width: 17rem; }
 .watch-highlights {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-6);
+    max-width: 56rem;
+    margin-inline: auto;
     margin-top: clamp(3rem, 6vw, 5rem);
 }
 .watch-highlights article {
