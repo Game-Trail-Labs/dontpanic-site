@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://dont-panic-app.com/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -15,7 +15,7 @@
   <url><loc>https://dont-panic-app.com/grounding-exercises/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://dont-panic-app.com/fear-ladder/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://dont-panic-app.com/guided-recovery/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://dont-panic-app.com/apple-watch/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://dont-panic-app.com/apple-watch/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://dont-panic-app.com/anxiety-journal/</loc><lastmod>2026-12-26</lastmod></url>
   <url>
     <loc>https://dont-panic-app.com/blog/what-to-do-during-panic-attack/</loc>
@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://dont-panic-app.com/support.html</loc>
-    <lastmod>2026-03-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -54,7 +54,7 @@
   </url>
   <url>
     <loc>https://dont-panic-app.com/terms.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.5</priority>
   </url>
 </urlset>

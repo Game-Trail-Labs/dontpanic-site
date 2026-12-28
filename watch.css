@@ -150,6 +150,7 @@
 }
 .watch-facts strong { display: block; color: white; font-weight: 650; }
 .watch-note { margin-top: var(--space-4); font-size: var(--small); color: #b9cbe3; }
+.watch-note strong { color: white; font-weight: 650; }
 .btn-watch {
     margin-top: var(--space-8);
     background: #eaf8ff;
@@ -297,3 +298,16 @@
     .watch-features { grid-template-columns: 1fr; gap: 3rem; }
     .watch-feature .watch { width: min(68vw, 15rem); }
 }
+
+.watch-tier {
+    display: inline-block;
+    margin-left: .375rem;
+    padding: .125rem .5rem;
+    border-radius: 999px;
+    background: #d6f6ef;
+    color: #12645b;
+    font-size: .6875rem;
+    letter-spacing: .04em;
+    vertical-align: .0625rem;
+}
+.watch-tier-premium { background: #e0ecff; color: #1d4f91; }
