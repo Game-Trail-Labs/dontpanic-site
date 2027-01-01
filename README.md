@@ -151,7 +151,8 @@ new code/security review and isolated validation.
 - [x] Website U.S. pricing: owner confirmed $6.99 monthly and $49.99 billed yearly, corroborated by the public U.S. App Store listing December 27, 2026; prices vary by storefront. Reverify before future changes.
 - [x] Guided meditation count: owner confirmed 11 for version 1.3.
 - [ ] 1.3 launch: merge this release branch only after the StoreKit free-trial introductory offer is live; re-run `node --test tests/*.test.js` and resolve any conflict with the rating bot's `index.html` commits.
-- [ ] 1.3: confirm final Guided Recovery program names (site and screenshots use the 1.2 names "7-Day Panic Recovery Starter", "14-Day Sleep Anxiety Program", "30-Day CBT Foundation Course").
+- [x] 1.3: site copy, metadata and structured data use the 1.3 Guided Recovery names "7-Day Panic Recovery", "14-Day Sleep Recovery" and "30-Day CBT Recovery".
+- [ ] 1.3: replace `guided-recovery-menu`, `sleep-recovery` and `cbt-recovery` screenshots (all sizes/formats) with 1.3 captures; current images still show the 1.2 program titles.
 - [ ] 1.3: confirm iCloud sync is off by default for new installs and document what upgrading users see.
 - [ ] 1.3: confirm in-app "Restore Purchases" location, the support email draft fields (app version, build, iOS version), local-only book covers and Amazon Associates enrollment/disclosure.
 - [ ] 1.3: confirm whether legacy complimentary-access users keep any remaining access and are trial-eligible (Apple decides eligibility); the site only says they will not be charged.
