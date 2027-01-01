@@ -98,12 +98,24 @@ the screenshot files themselves. The coastal landscape is exported to
 Lanczos resize from the 2172×724 original) and always sits under a sapphire
 overlay so text stays on a dark background.
 
-The checked-out iOS Release source contains 11 active guided meditation
-sessions and five additional sessions marked pending/not exposed in the UI.
-The site therefore describes a guided meditation library without publishing a
-count. Resolve this against the exact App Store build before claiming the
-provided inventory count of 16. The source worktree is modified and its
-version/build identity has not been matched to the published binary.
+### Version 1.3 release content (release branch only)
+
+This branch prepares copy for app version 1.3 and must not be merged or
+deployed until the new subscription model is live; `main` stays accurate for
+1.2. Version 1.3 replaces automatic complimentary Premium access with an
+optional Apple-managed 14-day free trial for eligible users. Approved wording:
+"Try Premium free for 14 days." and "Available to eligible users. After your
+free trial, your selected subscription automatically renews at the price shown
+by Apple unless canceled." Never state that no payment information is needed,
+that there are no automatic charges, or that everyone qualifies. Legacy
+complimentary-access users must not be told they will be charged.
+
+Owner-supplied 1.3 inventory: 3 Guided Recovery programs (155 activities),
+25 anxiety situation guides (Public Speaking free, 24 Premium), 52 CBT-inspired
+lessons (3 free), 11 guided meditations, 10 breathing exercises (3 free),
+19 grounding techniques (3 free), 250 affirmations, 25 facts, 463 trivia
+questions and 4 games (1 free). Pages use counts selectively; the meditation
+library is still described without a count.
 
 The website shows the owner-confirmed U.S. subscription prices of $6.99 monthly
 and $49.99 billed annually, corroborated by the public U.S. App Store listing
@@ -137,9 +149,15 @@ new code/security review and isolated validation.
 
 - [ ] Match the App Store's shipped build number to a clean Release source/Archive; the public version is 1.2, while committed `HEAD` and the modified worktree differ.
 - [x] Website U.S. pricing: owner confirmed $6.99 monthly and $49.99 billed yearly, corroborated by the public U.S. App Store listing December 27, 2026; prices vary by storefront. Reverify before future changes.
-- [ ] Resolve the 11 active versus 16 claimed guided meditation count against the shipped binary.
+- [x] Guided meditation count: owner confirmed 11 for version 1.3.
+- [ ] 1.3 launch: merge this release branch only after the StoreKit free-trial introductory offer is live; re-run `node --test tests/*.test.js` and resolve any conflict with the rating bot's `index.html` commits.
+- [ ] 1.3: confirm final Guided Recovery program names (site and screenshots use the 1.2 names "7-Day Panic Recovery Starter", "14-Day Sleep Anxiety Program", "30-Day CBT Foundation Course").
+- [ ] 1.3: confirm iCloud sync is off by default for new installs and document what upgrading users see.
+- [ ] 1.3: confirm in-app "Restore Purchases" location, the support email draft fields (app version, build, iOS version), local-only book covers and Amazon Associates enrollment/disclosure.
+- [ ] 1.3: confirm whether legacy complimentary-access users keep any remaining access and are trial-eligible (Apple decides eligibility); the site only says they will not be charged.
+- [ ] 1.3: set Privacy Policy and Terms "Last Updated" dates and sitemap `lastmod` to the actual publish date.
 - [ ] Verify iPhone simulator and Apple Watch screenshots against the shipped build.
-- [ ] Verify the shipped app's CloudKit sync and delete-data behavior; the currently reviewed deletion action does not guarantee removal of existing CloudKit records.
+- [ ] Verify the shipped app's CloudKit sync and delete-data behavior against the production schema on devices; the currently reviewed deletion action does not guarantee removal of existing CloudKit records. Privacy, Terms and Support deletion wording stays hedged until verified.
 - [ ] Have qualified clinical reviewers assess health-related article and app copy; do not describe the content as medically reviewed without that review.
 - [ ] Have qualified counsel review the Privacy Policy and Terms, especially deletion disclosures, analytics/consent, jurisdictional rights, and subscription language.
 - [ ] Verify the homepage App Store score and refresh the score and count in its JSON-LD.
