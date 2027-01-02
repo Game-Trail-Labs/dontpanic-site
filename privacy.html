@@ -64,7 +64,7 @@
     <section class="page-content">
         <div class="container">
             <div class="legal-content">
-                <p class="last-updated">Last Updated: December 27, 2026</p>
+                <p class="last-updated">Last Updated: January 1, 2027 (effective with version 1.3)</p>
 
                 <p>
                     This Privacy Policy explains how Don&rsquo;t Panic (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or 
@@ -75,7 +75,7 @@
 
                 <h2>Our Core Privacy Principles</h2>
                 <ul>
-                    <li><strong>App content is stored on your device.</strong> Selected records may also sync to your private CloudKit database when iCloud is available.</li>
+                    <li><strong>App content is stored on your device.</strong> Selected records may also sync to your private CloudKit database if you enable optional iCloud sync. Sync is off by default for new users.</li>
                     <li><strong>No ads in the App.</strong> This website does not use Google Analytics or advertising trackers; see below.</li>
                     <li><strong>No Don't Panic account is required.</strong> Apple handles StoreKit purchases and iCloud identity.</li>
                 </ul>
@@ -94,13 +94,13 @@
                 </ul>
                 <p>
                     This information is stored on your device. Selected records may also sync to private CloudKit
-                    when iCloud is available; see <a href="#cloudkit">Local Storage and Private CloudKit Sync</a>.
+                    when optional iCloud sync is enabled; see <a href="#cloudkit">Local Storage and Private CloudKit Sync</a>.
                 </p>
 
                 <h3>1.2 Information Collected Automatically</h3>
                 <p>
-                    The App stores basic tool-use counts locally on your device and does not currently send them
-                    to a third-party app analytics service. Apple may provide aggregate App Store metrics or
+                    The App stores basic tool-use counts locally on your device and does not send them
+                    to a third-party app analytics service. Book covers are generated on your device rather than fetched automatically from an external service. Apple may provide aggregate App Store metrics or
                     crash diagnostics under your Apple device-sharing settings. This is separate from the website, where Google Analytics has been disabled.
                 </p>
 
@@ -113,14 +113,16 @@
 
                 <h2 id="cloudkit">2. Local Storage and Private CloudKit Sync</h2>
                 <p>
-                    App content is stored on your device. When iCloud is available, selected records&mdash;including
-                    journal entries, goals, progress, and Fear Ladder items&mdash;may also synchronize with the
-                    App&rsquo;s private CloudKit database associated with your Apple Account. Sync requires an
-                    available iCloud account and network access and may be delayed. The App does not use a
-                    Don't Panic account or a company-operated database for this content.
+                    App content is stored on your device. iCloud synchronization is optional and off by default
+                    for new users. If you enable sync in the App&rsquo;s Settings, selected records&mdash;including
+                    journal entries, goals, progress, and Fear Ladder items&mdash;may synchronize with the
+                    App&rsquo;s private CloudKit database associated with your Apple Account. Existing users
+                    may retain a previous sync preference. Sync requires an available iCloud account and
+                    network access and may be delayed. The App does not use a Don't Panic account or a
+                    company-operated database for these records.
                 </p>
                 <p>
-                    The Apple Watch companion receives subscription/trial status through WatchConnectivity and
+                    The Apple Watch companion receives Premium access status (including eligible StoreKit entitlements and remaining legacy complimentary access) through WatchConnectivity and
                     keeps a local copy of that status. The Watch does not receive journal entries, goals, or
                     other personal app records through this connection.
                 </p>
@@ -137,18 +139,24 @@
                 </ul>
                 <p>
                     The App uses StoreKit on-device to check subscription entitlements and unlock features.
-                    A purchase occurs only after you select a paid plan and confirm it through Apple&rsquo;s
-                    purchase flow. The complimentary 14-day access is not a paid StoreKit subscription and
-                    does not automatically charge you.
+                    In version 1.3, eligible subscribers may choose an optional 14-day Apple-managed free trial
+                    if Apple offers it for the selected subscription. Apple determines eligibility and displays
+                    local pricing and billing terms before confirmation. Unless canceled, the trial converts
+                    to the selected auto-renewing paid subscription. U.S. prices are $6.99 monthly or $49.99
+                    annually; prices vary by storefront. New users no longer receive an automatic complimentary
+                    period, and existing complimentary access continues through its original expiration.
+                    The Panic Button and other free features can be used indefinitely without a subscription.
                 </p>
 
                 <h2>4. How We Use Your Information</h2>
                 <p>Your data is used solely to:</p>
                 <ul>
                     <li>Power the App&rsquo;s features (e.g., displaying your journal entries, tracking your progress)</li>
-                    <li>Synchronize selected app records through CloudKit when iCloud is available</li>
-                    <li>Send subscription/trial status from iPhone to Apple Watch</li>
+                    <li>Synchronize selected app records through private CloudKit when optional sync is enabled</li>
+                    <li>Send Premium access status from iPhone to Apple Watch</li>
                     <li>Schedule optional local notification reminders on-device</li>
+                    <li>Generate book covers on-device</li>
+                    <li>Respond to support or feedback emails you choose to send</li>
                 </ul>
                 <p>
                     We do not use journal text or other app content for advertising. Website analytics are
@@ -160,6 +168,7 @@
                 <p>We may disclose information in the following circumstances:</p>
                 <ul>
                     <li><strong>At your direction:</strong> When you export your progress summary or share information using an iOS share action</li>
+                    <li><strong>Support and feedback emails:</strong> Feedback is user-initiated. An in-app feedback email draft includes the app version/build and iOS version for you to review, edit or cancel before sending. We receive your email address and the information or attachments you choose to send so we can respond. Sending an email is optional; please avoid including sensitive app entries unless necessary for your request.</li>
                     <li><strong>Crash reports:</strong> Anonymous crash reports may be shared with Apple&rsquo;s crash reporting service if you opted in via iOS Settings</li>
                     <li><strong>Website:</strong> Google Analytics and website analytics collection are disabled. App journal entries and other in-app content are not sent to website analytics.</li>
                     <li><strong>Legal requirements:</strong> If required by applicable law, subpoena, court order, or government request</li>
@@ -170,16 +179,19 @@
                 <h3>Your Data, Your Control</h3>
                 <ul>
                     <li><strong>View:</strong> You can view all your data within the App at any time</li>
-                    <li><strong>Delete local app data:</strong> The current app includes a Settings action that clears on-device app data.</li>
-                    <li><strong>CloudKit copies:</strong> The currently published deletion flow has not been verified to remove all previously synchronized CloudKit records. Deleting the App also does not guarantee deletion of CloudKit data.</li>
-                    <li><strong>Trial eligibility:</strong> A minimal on-device marker is retained to prevent the complimentary period from restarting after reinstall or data reset.</li>
+                    <li><strong>Delete All Data:</strong> In version 1.3, the Settings action clears on-device app data and requests removal of supported app records in your private iCloud database, including previously synchronized goals, journal entries, progress and Fear Ladder items. If offline or deletion cannot finish, it may remain pending until connectivity is restored and the deletion can safely complete. Normal sync is suspended while deletion is pending.</li>
+                    <li><strong>Synchronized devices:</strong> Compatible app versions use a deletion marker to coordinate removal of stale records on subsequent sync. Update Don&rsquo;t Panic to version 1.3 or later on all devices before using Delete All Data. Older versions may re-upload old data; deletion is not guaranteed to be immediate across every device. Unsynchronized local additions or backups may remain.</li>
+                    <li><strong>Access and deletion markers:</strong> Minimal local information may be retained to preserve existing complimentary access through its original expiration and to coordinate data deletion. Apple manages subscription and introductory offer eligibility separately. Deleting app data does not reset Apple eligibility or cancel your subscription.</li>
                 </ul>
 
                 <h3>Retention</h3>
                 <p>
-                    Local data remains on your device until removed. CloudKit records may remain in your private
-                    iCloud database until removed there.                     The app does not provide a verified one-step way to erase every local and CloudKit copy in
-                    the currently published version.
+                    Local data remains on your device until removed. Supported CloudKit records may remain in your private
+                    iCloud database until a deletion request completes. Uninstalling the App is not equivalent to
+                    deleting iCloud records or any copies in backups or offline devices. If deletion is pending,
+                    reconnect and follow the status or retry option in Settings. Contact support for help if deletion
+                    does not complete. Emails you voluntarily send may be retained as needed to respond to your request
+                    and manage support communications.
                 </p>
 
                 <h2>7. Data Security</h2>
@@ -188,8 +200,8 @@
                     on your device, Apple Account, and Apple&rsquo;s current protections:
                 </p>
                 <ul>
-                    <li>CloudKit synchronization uses your private database</li>
-                    <li>The App sends subscription/trial status to its Watch companion through WatchConnectivity</li>
+                    <li>Optional CloudKit synchronization uses your private database</li>
+                    <li>The App sends Premium access status to its Watch companion through WatchConnectivity</li>
                     <li>No advertising SDK is used by the App</li>
                 </ul>
 
@@ -209,7 +221,8 @@
                 <ul>
                     <li>Access all your data within the App</li>
                     <li>Export a text summary of progress data from Settings</li>
-                    <li>Request help managing app data and CloudKit copies</li>
+                    <li>Use Delete All Data in Settings, check pending deletion status and request help managing app data and CloudKit copies</li>
+                    <li>Enable or disable optional iCloud sync in the App&rsquo;s Settings</li>
                     <li>Manage Apple iCloud and notification settings through Apple&rsquo;s controls</li>
                 </ul>
 
@@ -238,7 +251,7 @@
                 </ul>
                 <p>
                     App entries may contain sensitive information you choose to record. The app uses that content
-                    to provide its features and may synchronize selected records through private CloudKit.
+                    to provide its features and may synchronize selected records through private CloudKit when you enable optional sync.
                     Contact us for privacy requests; some device or CloudKit data may need to be managed through Apple.
                 </p>
 
@@ -279,8 +292,9 @@
                     indexing are separate from website analytics.
                 </p>
                 <p>
-                    If you email us, we receive your email address and the information you include in your message
-                    so we can respond to your inquiry.
+                    If you choose to email us from the App or website, we receive your email address and the information
+                    you include in the message so we can respond to your inquiry. In-app feedback drafts can be
+                    reviewed or canceled before sending and include only app version/build and iOS version by default. This is separate from automatic app or website analytics.
                 </p>
 
                 <h2>12. Third-Party Links</h2>

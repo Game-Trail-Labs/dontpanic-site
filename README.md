@@ -89,7 +89,12 @@ The website includes user-provided simulator screenshots catalogued as app
 version 1.2. The supplied source identifies the 7-Day Panic Recovery Starter,
 the 14-Day Sleep Anxiety Program, and the 30-Day CBT Foundation Course. Confirm
 that these screens and feature claims match the exact production build before
-launch.
+launch. The v1.3 program titles and the 22/42/91 activity counts were checked
+against the release worktree; the visible Guided Recovery images show matching
+titles/counts. The original unreferenced `assets/cbt-lessons.jpg` shows an old
+50-lesson interface and is not linked from any rendered page; do not reuse it
+for v1.3. Replace it with authorized final-build imagery or remove it separately
+if desired.
 
 Apple Watch screenshots (46mm, 416×496) live unmodified in `assets/watch/` and
 are framed by the CSS graphite case in `watch.css`; never resize, crop or edit
@@ -98,12 +103,14 @@ the screenshot files themselves. The coastal landscape is exported to
 Lanczos resize from the 2172×724 original) and always sits under a sapphire
 overlay so text stays on a dark background.
 
-The checked-out iOS Release source contains 11 active guided meditation
-sessions and five additional sessions marked pending/not exposed in the UI.
-The site therefore describes a guided meditation library without publishing a
-count. Resolve this against the exact App Store build before claiming the
-provided inventory count of 16. The source worktree is modified and its
-version/build identity has not been matched to the published binary.
+For version 1.3, the owner-confirmed active library contains 11 guided audio
+meditations (not 16). Version 1.3 copy also reflects 3 Guided Recovery programs
+with 155 activities, 25 anxiety situations (Public Speaking free, 24 Premium),
+52 CBT-inspired lessons, 10 breathing exercises, 19 grounding techniques, 5
+Premium guided journal templates, 250 affirmations, 25 panic facts, 463 trivia
+questions and 4 games. Match the final signed 1.3 build and screenshots before
+public release; the older GitHub app main and 1.2 screenshots are not proof of
+the final distribution binary.
 
 The website shows the owner-confirmed U.S. subscription prices of $6.99 monthly
 and $49.99 billed annually, corroborated by the public U.S. App Store listing
@@ -137,11 +144,11 @@ new code/security review and isolated validation.
 
 - [ ] Match the App Store's shipped build number to a clean Release source/Archive; the public version is 1.2, while committed `HEAD` and the modified worktree differ.
 - [x] Website U.S. pricing: owner confirmed $6.99 monthly and $49.99 billed yearly, corroborated by the public U.S. App Store listing December 27, 2026; prices vary by storefront. Reverify before future changes.
-- [ ] Resolve the 11 active versus 16 claimed guided meditation count against the shipped binary.
+- [ ] Reconfirm the owner-supplied active v1.3 inventory and tier counts against the signed TestFlight and production build.
 - [ ] Verify iPhone simulator and Apple Watch screenshots against the shipped build.
-- [ ] Verify the shipped app's CloudKit sync and delete-data behavior; the currently reviewed deletion action does not guarantee removal of existing CloudKit records.
+- [ ] Verify the shipped v1.3 opt-in private iCloud sync and multi-device deletion behavior (including offline pending/retry, older-version re-upload risk, and unsynchronized local copies). CloudKit Production schema is deployed and matches Development; runtime TestFlight validation is still required.
 - [ ] Have qualified clinical reviewers assess health-related article and app copy; do not describe the content as medically reviewed without that review.
-- [ ] Have qualified counsel review the Privacy Policy and Terms, especially deletion disclosures, analytics/consent, jurisdictional rights, and subscription language.
+- [ ] Have the owner and qualified counsel review the v1.3 Privacy Policy and Terms, particularly optional sync/deletion, locally generated covers, optional feedback emails, legacy access, introductory trial eligibility and renewal. Confirm the effective date at publication.
 - [ ] Verify the homepage App Store score and refresh the score and count in its JSON-LD.
 - [x] Website analytics disabled; former GA4 tag/event removed. No GA4 property settings or historical data changed.
 - [ ] Recheck public social account URLs and any links that require Search Console or App Store Connect access.
@@ -170,3 +177,21 @@ Registrar recommendations:
 - **Cloudflare** (~$9/year) - includes free CDN, SSL, email forwarding
 - **Namecheap** (~$10/year) - budget friendly
 - **Google Domains** (~$12/year) - simple UI
+
+## Version 1.3 website release gate
+
+This branch is preparation only. Do not merge or deploy until the distribution-signed
+1.3 release is available, both intended Apple-managed 14-day introductory offers
+are configured/available in the relevant storefronts and the actual entitlement,
+legacy-access, cancellation, renewal and CloudKit deletion scenarios have passed
+TestFlight/manual validation. Apple manages eligibility once per subscription group;
+the offer is optional, availability/eligibility is not guaranteed, and the selected
+subscription renews unless canceled. Product/storefront offers cannot be restricted
+to an app version; coordinate timing with App Store Connect. Preserve free tools
+indefinitely and existing complimentary access through its original expiration.
+
+The legal pages are draft revisions for owner and legal review, effective with
+version 1.3; update their effective/last-updated dates at publication if needed.
+No account settings, Apple offers, App Store metadata, CloudKit or app code are
+changed by this website branch. The live site remains on the current production
+branch until separately approved.
